@@ -1,11 +1,5 @@
 rsource "disk/Kconfig"
 
-config AUDIO_DUMMY_CODEC
-	bool "No-op input codec"
-	depends on DT_HAS_ZEPHYR_DUMMY_CODEC_ENABLED
-	help
-	  Enable dummy input codec implementation
-
 config I2S_ALSA
 	bool "Simulated I2S using ALSA"
 	depends on DT_HAS_LINUX_ALSA_I2S_ENABLED

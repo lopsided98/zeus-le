@@ -1,20 +1,20 @@
 identifier: zeus_le/nrf5340/cpuapp/ns
-name: zeus-le-NRF52840-application-MCU-Non-Secure
+name: zeus-le-NRF5340-application-MCU-Non-Secure
 type: mcu
 arch: arm
 toolchain:
   - gnuarmemb
-  - xtools
   - zephyr
 ram: 192
 flash: 192
 supported:
-  - counter
   - i2c
   - pwm
   - watchdog
-  - spi
-  - uart
   - usb_device
+  - usbd
   - netif:openthread
   - gpio
+  - spi
+vendor: custom
+sysbuild: true

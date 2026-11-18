@@ -3,7 +3,7 @@
 
 #include <hal/nrf_i2s.h>
 #include <hal/nrf_ipc.h>
-#include <nrfx_dppi.h>
+#include <helpers/nrfx_gppi.h>
 #include <nrfx_timer.h>
 #include <zephyr/drivers/clock_control/nrf_clock_control.h>
 #include <zephyr/logging/log.h>
@@ -26,11 +26,10 @@ enum {
 static struct sync_timer {
     // Resources
     nrfx_timer_t timer;
-    struct onoff_client hf_cli;
     /// DPPI channel for I2S buffer timer capture
-    uint8_t i2s_dppi;
+    uint8_t i2s_gppi;
     /// DPPI channel for USB SOF timer capture
-    uint8_t usb_dppi;
+    uint8_t usb_gppi;
 
     struct freq_est freq_est;
 
@@ -43,7 +42,7 @@ static struct sync_timer {
     /// Local timestamp of the last received advertisment
     uint32_t last_adv_time;
 } sync_timer = {
-    .timer = NRFX_TIMER_INSTANCE(SYNC_TIMER_INDEX),
+    .timer = NRFX_TIMER_INSTANCE(NRF_TIMER_INST_GET(SYNC_TIMER_INDEX)),
 };
 
 static const struct freq_est_config FREQ_EST_CONFIG = {
@@ -60,25 +59,27 @@ int sync_timer_init(void) {
     struct sync_timer *t = &sync_timer;
     if (t->init) return -EALREADY;
 
-    nrfx_err_t err;
-
     freq_est_init(&t->freq_est, &FREQ_EST_CONFIG);
 
     // Setup 32-bit 16 MHz timer to capture on radio end event and I2S sample
-    err = nrfx_timer_init(&t->timer,
-                          &(nrfx_timer_config_t){
-                              .frequency = ZEUS_TIME_NOMINAL_FREQ,
-                              .mode = NRF_TIMER_MODE_TIMER,
-                              .bit_width = NRF_TIMER_BIT_WIDTH_32,
-                          },
-                          NULL);
-    NRFX_ASSERT(NRFX_SUCCESS == err);
+    int ret = nrfx_timer_init(&t->timer,
+                              &(nrfx_timer_config_t){
+                                  .frequency = ZEUS_TIME_NOMINAL_FREQ,
+                                  .mode = NRF_TIMER_MODE_TIMER,
+                                  .bit_width = NRF_TIMER_BIT_WIDTH_32,
+                              },
+                              NULL);
+    if (ret) {
+        LOG_ERR("failed to initialize timer (err %d)\n", ret);
+        return ret;
+    }
 
-    uint8_t adv_dppi;
-    err = nrfx_dppi_channel_alloc(&adv_dppi);
-    if (NRFX_SUCCESS != err) {
-        LOG_ERR("failed to allocate adv DPPI channel (err %d)\n", err);
-        return -ENOMEM;
+    uint32_t domain_id = nrfx_gppi_domain_id_get((uint32_t)NRF_IPC);
+
+    int adv_dppi = nrfx_gppi_channel_alloc(domain_id);
+    if (adv_dppi < 0) {
+        LOG_ERR("failed to allocate adv DPPI channel (err %d)\n", adv_dppi);
+        return adv_dppi;
     }
 
     // Configure MBOX IPC channel to trigger timer capture
@@ -88,38 +89,38 @@ int sync_timer_init(void) {
     nrf_timer_subscribe_set(
         t->timer.p_reg,
         nrf_timer_capture_task_get(SYNC_TIMER_CAPTURE_CHANNEL_ADV), adv_dppi);
-    nrfx_dppi_channel_enable(adv_dppi);
+    nrfx_gppi_channels_enable(domain_id, BIT(adv_dppi));
 
-    err = nrfx_dppi_channel_alloc(&t->i2s_dppi);
-    if (NRFX_SUCCESS != err) {
-        LOG_ERR("failed to allocate I2S DPPI channel (err %d)\n", err);
+    int i2s_gppi = nrfx_gppi_channel_alloc(domain_id);
+    if (i2s_gppi < 0) {
+        LOG_ERR("failed to allocate I2S DPPI channel (err %d)\n", i2s_gppi);
         return -ENOMEM;
     }
+    t->i2s_gppi = i2s_gppi;
 
     // Configure timer capture after each I2S buffer
     nrf_timer_subscribe_set(
         t->timer.p_reg,
         nrf_timer_capture_task_get(SYNC_TIMER_CAPTURE_CHANNEL_I2S),
-        t->i2s_dppi);
+        t->i2s_gppi);
 
-    err = nrfx_dppi_channel_alloc(&t->usb_dppi);
-    if (NRFX_SUCCESS != err) {
-        LOG_ERR("failed to allocate USB DPPI channel (err %d)\n", err);
+    int usb_gppi = nrfx_gppi_channel_alloc(domain_id);
+    if (usb_gppi < 0) {
+        LOG_ERR("failed to allocate USB DPPI channel (err %d)\n", usb_gppi);
         return -ENOMEM;
     }
+    t->usb_gppi = usb_gppi;
 
     // Configure timer capture on each USB SOF
     nrf_timer_subscribe_set(
         t->timer.p_reg,
         nrf_timer_capture_task_get(SYNC_TIMER_CAPTURE_CHANNEL_USB_SOF),
-        t->usb_dppi);
+        t->usb_gppi);
 
     // Keep HFCLK enabled and using HFXO all the time. This is required because
     // we need an accurate clock to run the timer.
-    struct onoff_manager *mgr =
-        z_nrf_clock_control_get_onoff(CLOCK_CONTROL_NRF_SUBSYS_HF);
-    sys_notify_init_spinwait(&t->hf_cli.notify);
-    onoff_request(mgr, &t->hf_cli);
+    nrf_clock_control_request_sync(DEVICE_DT_GET_ONE(nordic_nrf_clock_hfclk),
+                                   NULL, K_FOREVER);
 
     // Start the timer
     nrfx_timer_enable(&t->timer);
@@ -147,14 +148,14 @@ void sync_timer_recv_adv(const struct zeus_adv_sync *sync) {
     t->last_adv_time = time;
 }
 
-uint8_t sync_timer_get_i2s_dppi(void) {
+uint8_t sync_timer_get_i2s_gppi(void) {
     struct sync_timer *t = &sync_timer;
-    return t->i2s_dppi;
+    return t->i2s_gppi;
 }
 
-uint8_t sync_timer_get_usb_sof_dppi(void) {
+uint8_t sync_timer_get_usb_sof_gppi(void) {
     struct sync_timer *t = &sync_timer;
-    return t->usb_dppi;
+    return t->usb_gppi;
 }
 
 uint32_t sync_timer_get_i2s_time(void) {

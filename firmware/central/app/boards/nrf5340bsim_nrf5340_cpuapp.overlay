@@ -11,37 +11,17 @@
 
 	stdio: stdio {
 		status = "okay";
-		compatible = "zephyr,native-posix-uart";
+		compatible = "zephyr,native-pty-uart";
 		/* Dummy current-speed entry to comply with serial
 		 * DTS binding
 		 */
 		current-speed = <0>;
-	};
-
-	gpio0: gpio0_emul {	
-		status = "okay";
-		compatible = "zephyr,gpio-emul";
-		rising-edge;
-		falling-edge;
-		high-level;
-		low-level;
-		gpio-controller;
-		#gpio-cells = <2>;
-	};
-
-	gpio1: gpio1_emul {	
-		status = "okay";
-		compatible = "zephyr,gpio-emul";
-		rising-edge;
-		falling-edge;
-		high-level;
-		low-level;
-		gpio-controller;
-		#gpio-cells = <2>;
+		on-stdinout;
 	};
 
 	gpio_keys {
 		compatible = "gpio-keys";
+
 		button: button {
 			label = "Button";
 			gpios = <&gpio1 14 GPIO_ACTIVE_LOW>;
@@ -106,5 +86,12 @@
 				};
 			};
 		};
+	};
+
+	ethernet: ethernet {
+		compatible = "zephyr,native-tap";
+		status = "okay";
+		local-mac-address = [02 d2 89 c9 e2 de];
+		host-interface = "zeus-central";
 	};
 };

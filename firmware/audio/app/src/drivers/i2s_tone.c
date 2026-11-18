@@ -131,7 +131,7 @@ static int i2s_tone_trigger(const struct device *dev, enum i2s_dir dir,
     }
 }
 
-static const struct i2s_driver_api i2s_tone_driver_api = {
+static DEVICE_API(i2s, i2s_tone_driver_api) = {
     .configure = i2s_tone_configure,
     .read = i2s_tone_read,
     .write = i2s_tone_write,

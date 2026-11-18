@@ -27,3 +27,8 @@ target_link_libraries(app PRIVATE
     zeus_common
     zeus_audio_common
 )
+
+if(TARGET native_simulator)
+    # nixpkgs toolchain fails to link libgcc_s automatically
+    target_link_options(native_simulator INTERFACE "-lgcc_s")
+endif()

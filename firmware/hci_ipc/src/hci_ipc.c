@@ -19,11 +19,16 @@
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 #include <zephyr/logging/log_ctrl.h>
-#include <zephyr/net/buf.h>
+#include <zephyr/net_buf.h>
 #include <zephyr/sys/byteorder.h>
 #include <zephyr/sys/util.h>
 
 LOG_MODULE_REGISTER(hci_ipc, CONFIG_BT_LOG_LEVEL);
+
+BUILD_ASSERT(!IS_ENABLED(CONFIG_BT_CONN) ||
+                 IS_ENABLED(CONFIG_BT_HCI_ACL_FLOW_CONTROL),
+             "HCI IPC driver can drop ACL data without Controller-to-Host ACL "
+             "flow control");
 
 static struct ipc_ept hci_ept;
 
@@ -197,30 +202,10 @@ static void hci_ipc_recv(uint8_t *data, size_t len) {
 }
 
 static void hci_ipc_send(struct net_buf *buf, bool is_fatal_err) {
-    uint8_t pkt_indicator;
     uint8_t retries = 0;
     int ret;
 
-    LOG_DBG("buf %p type %u len %u", buf, bt_buf_get_type(buf), buf->len);
-
-    LOG_HEXDUMP_DBG(buf->data, buf->len, "Controller buffer:");
-
-    switch (bt_buf_get_type(buf)) {
-        case BT_BUF_ACL_IN:
-            pkt_indicator = HCI_IPC_ACL;
-            break;
-        case BT_BUF_EVT:
-            pkt_indicator = HCI_IPC_EVT;
-            break;
-        case BT_BUF_ISO_IN:
-            pkt_indicator = HCI_IPC_ISO;
-            break;
-        default:
-            LOG_ERR("Unknown type %u", bt_buf_get_type(buf));
-            net_buf_unref(buf);
-            return;
-    }
-    net_buf_push_u8(buf, pkt_indicator);
+    LOG_DBG("buf %p type %u len %u", buf, buf->data[0], buf->len);
 
     LOG_HEXDUMP_DBG(buf->data, buf->len, "Final HCI buffer:");
 
@@ -241,18 +226,27 @@ static void hci_ipc_send(struct net_buf *buf, bool is_fatal_err) {
              * thread to yield. Besides that both handlers implement a policy to
              * provide error information and stop the system in an infinite
              * loop. The goal is to prevent any other damage to the system if
-             * one of such exeptional situations occur, hence call to k_yield is
-             * against it.
+             * one of such exceptional situations occur, hence call to k_yield
+             * is against it.
              */
             if (is_fatal_err) {
-                LOG_ERR("IPC service send error: %d", ret);
+                LOG_ERR("ipc_service_send error: %d", ret);
             } else {
+                /* In the POSIX ARCH, code takes zero simulated time to execute,
+                 * so busy wait loops become infinite loops, unless we
+                 * force the loop to take a bit of time.
+                 *
+                 * This delay allows the IPC consumer to execute, thus making
+                 * it possible to send more data over IPC afterwards.
+                 */
+                Z_SPIN_DELAY(500);
                 k_yield();
             }
         }
     } while (ret < 0);
 
-    LOG_DBG("Sent message of %d bytes.", ret);
+    LOG_DBG("ipc_service_send sent %d/%u bytes", ret, buf->len);
+    __ASSERT_NO_MSG(ret == buf->len);
 
     net_buf_unref(buf);
 }
@@ -307,7 +301,7 @@ void bt_ctlr_assert_handle(char *file, uint32_t line) {
         struct net_buf *buf;
 
         buf = hci_vs_err_assert(file, line);
-        if (buf == NULL) {
+        if (buf != NULL) {
             /* Send the event over ipc */
             hci_ipc_send(buf, HCI_FATAL_ERR_MSG);
         } else {
@@ -329,12 +323,16 @@ void bt_ctlr_assert_handle(char *file, uint32_t line) {
     LOG_PANIC();
 
     while (true) {
+        k_cpu_idle();
     };
+
+    CODE_UNREACHABLE;
 }
 #endif /* CONFIG_BT_CTLR_ASSERT_HANDLER */
 
 #if defined(CONFIG_BT_HCI_VS_FATAL_ERROR)
-void k_sys_fatal_error_handler(unsigned int reason, const z_arch_esf_t *esf) {
+void k_sys_fatal_error_handler(unsigned int reason,
+                               const struct arch_esf *esf) {
     /* Disable interrupts, this is unrecoverable */
     (void)irq_lock();
 
@@ -359,6 +357,7 @@ void k_sys_fatal_error_handler(unsigned int reason, const z_arch_esf_t *esf) {
     LOG_PANIC();
 
     while (true) {
+        k_cpu_idle();
     };
 
     CODE_UNREACHABLE;

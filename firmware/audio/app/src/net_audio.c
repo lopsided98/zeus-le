@@ -34,19 +34,20 @@ int net_audio_init(void) {
         return 0;
     }
 
-    struct in6_addr *ll_addr = net_if_ipv6_get_ll(iface, NET_ADDR_ANY_STATE);
+    struct net_in6_addr *ll_addr =
+        net_if_ipv6_get_ll(iface, NET_ADDR_ANY_STATE);
     if (ll_addr) {
-        char ll_addr_str[INET6_ADDRSTRLEN] = {0};
-        zsock_inet_ntop(AF_INET6, ll_addr, ll_addr_str,
-                        sizeof(struct in6_addr));
+        char ll_addr_str[NET_INET6_ADDRSTRLEN] = {0};
+        zsock_inet_ntop(NET_AF_INET6, ll_addr, ll_addr_str,
+                        sizeof(struct net_in6_addr));
         LOG_INF("link-local address: %s", ll_addr_str);
     } else {
         LOG_WRN("no IPv6 link local address");
     }
 
-    struct sockaddr_in6 addr = {
-        .sin6_family = AF_INET6,
-        .sin6_port = htons(54321),
+    struct net_sockaddr_in6 addr = {
+        .sin6_family = NET_AF_INET6,
+        .sin6_port = net_htons(54321),
     };
     ret = zsock_inet_pton(addr.sin6_family, n->addr_str, &addr.sin6_addr);
     if (ret == 0) {
@@ -57,13 +58,13 @@ int net_audio_init(void) {
         return -errno;
     }
 
-    n->socket = zsock_socket(AF_INET6, SOCK_DGRAM, IPPROTO_UDP);
+    n->socket = zsock_socket(NET_AF_INET6, NET_SOCK_DGRAM, NET_IPPROTO_UDP);
     if (n->socket < 0) {
         LOG_ERR("failed to create UDP socket (err %d)", errno);
         return -errno;
     }
 
-    ret = zsock_connect(n->socket, (struct sockaddr *)&addr, sizeof(addr));
+    ret = zsock_connect(n->socket, (struct net_sockaddr *)&addr, sizeof(addr));
     if (ret < 0) {
         LOG_ERR("connect failed (err %d)", errno);
         return -errno;

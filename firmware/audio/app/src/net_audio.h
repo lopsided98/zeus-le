@@ -1,6 +1,6 @@
 #pragma once
 
-#include <zephyr/net/buf.h>
+#include <zephyr/net_buf.h>
 
 #include "audio.h"
 

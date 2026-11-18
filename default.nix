@@ -11,12 +11,18 @@
   # Build an ARM multilib GCC
   multilibOverlay = final: prev: lib.optionalAttrs prev.stdenv.hostPlatform.isNone {
     stdenv = prev.overrideCC prev.stdenv (prev.buildPackages.wrapCCWith {
-      cc = (prev.buildPackages.gcc-unwrapped.override {
-        enableMultilib = true;
-      }).overrideAttrs ({
+      cc = prev.buildPackages.gcc-unwrapped.overrideAttrs ({
         configureFlags ? [], ...
       }: {
-        configureFlags = configureFlags ++ [ "--with-multilib-list=rmprofile" ];
+        configureFlags =
+          # Cannot pass --with-float to multilib builds
+          (lib.lists.remove "--with-float=soft" configureFlags) ++ [
+          # Can't use enableMultilib flag because it is supposedly broken with
+          # cross, so simulate it instead.
+          "--enable-multilib"
+          "--with-multilib-list=rmprofile"
+          "--disable-libquadmath"
+        ];
       });
     });
   };
@@ -29,20 +35,10 @@
   pkgs' = {
     "arm" = nixpkgs {
       localSystem = stdenv.hostPlatform;
-      crossSystem = let
-        # Remove an attribute from an attrset by its path
-        removeByPath = pathList: set:
-          lib.updateManyAttrsByPath (lib.singleton {
-            path = lib.init pathList;
-            update = old:
-              lib.filterAttrs (n: v: n != (lib.last pathList)) old;
-          }) set;
-      # Can't pass --with-float when building multilib gcc, so need to remove
-      # parsed.abi.float.
-      in removeByPath [ "parsed" "abi" "float" ] (lib.systems.elaborate {
+      crossSystem = {
         config = "arm-none-eabi";
         libc = "newlib-nano";
-      });
+      };
       overlays = [ optimizeSizeOverlay multilibOverlay ];
     };
 
@@ -116,6 +112,7 @@ in stdenv.mkDerivation {
     west
     requests # west blobs
     anytree # ram_report
+    jsonschema
   ]) ++ lib.optionals (platform == "simulator") [
     tmux
   ]);
@@ -144,7 +141,7 @@ in stdenv.mkDerivation {
     "-DBOARD=${board}/nrf5340/cpuapp"
     "-DAPP_DIR=../firmware/${firmware}/app"
     # TODO: generate dynamically
-    "-DBUILD_VERSION=zephyr-v3.6.0-9291-g8074e6b59293"
+    "-DBUILD_VERSION=v4.5.0-3-gdfaa0e8a0155"
   ];
 
   preConfigure = ''

@@ -14,9 +14,9 @@ int sync_timer_init(void);
 
 void sync_timer_recv_adv(const struct zeus_adv_sync *hdr);
 
-uint8_t sync_timer_get_i2s_dppi(void);
+uint8_t sync_timer_get_i2s_gppi(void);
 
-uint8_t sync_timer_get_usb_sof_dppi(void);
+uint8_t sync_timer_get_usb_sof_gppi(void);
 
 uint32_t sync_timer_get_i2s_time(void);
 

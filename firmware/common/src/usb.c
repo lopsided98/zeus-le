@@ -100,7 +100,7 @@ int usb_init(void) {
         return ret;
     }
 
-    ret = usbd_register_all_classes(u->ctx, USBD_SPEED_FS, 1);
+    ret = usbd_register_all_classes(u->ctx, USBD_SPEED_FS, 1, NULL);
     if (ret) {
         LOG_ERR("failed to register classes (err %d)", ret);
         return ret;

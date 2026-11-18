@@ -3,7 +3,7 @@
 
 #include <hal/nrf_clock.h>
 #include <hal/nrf_i2s.h>
-#include <nrfx_dppi.h>
+#include <helpers/nrfx_gppi.h>
 #include <nrfx_egu.h>
 #include <zephyr/drivers/i2s.h>
 #include <zephyr/kernel.h>
@@ -47,17 +47,11 @@ static K_THREAD_STACK_DEFINE(audio_thread_stack, 2048);
 #define AUDIO_SYNC_ENABLED IS_ENABLED(CONFIG_I2S_NRFX)
 
 #define AUDIO_EGU_IDX 0
-#define AUDIO_EGU_IRQ NRFX_IRQ_NUMBER_GET(NRF_EGU_INST_GET(AUDIO_EGU_IDX))
-#if AUDIO_SYNC_ENABLED
 #define AUDIO_EGU_IRQ_PRIO IRQ_PRIO_LOWEST
-#else
-// Dummy for simulator
-#define AUDIO_EGU_IRQ_PRIO 0
-#endif
 
 #if AUDIO_SYNC_ENABLED
 #define AUDIO_HFCLKAUDIO_FREQ_NOMINAL \
-    DT_PROP(DT_NODELABEL(clock), hfclkaudio_frequency)
+    DT_PROP(DT_NODELABEL(hfclkaudio), hfclkaudio_frequency)
 #else
 #define AUDIO_HFCLKAUDIO_FREQ_NOMINAL 12288000
 #endif
@@ -109,6 +103,7 @@ static const struct audio_config {
 };
 
 static struct audio_data {
+    nrfx_egu_t egu;
     bool init;
     struct k_thread thread;
     /// Audio sampling period (Q32.32)
@@ -126,7 +121,11 @@ static struct audio_data {
     qu32_32 target_theta;
     /// Last controller input
     int16_t hfclkaudio_increment;
-} audio_data;
+} audio_data = {
+    .egu = NRFX_EGU_INSTANCE(NRF_EGU_INST_GET(AUDIO_EGU_IDX)),
+};
+
+NRFX_INSTANCE_IRQ_HANDLER_DEFINE(egu, AUDIO_EGU_IDX, &audio_data.egu);
 
 /// Update the I2S frequency estimator and controller, and return the starting
 /// central time for the block if available. If the central time is not
@@ -452,7 +451,8 @@ int audio_init() {
                 .word_size = 16,
                 .channels = 2,
                 .format = I2S_FMT_DATA_FORMAT_LEFT_JUSTIFIED,
-                .options = I2S_OPT_BIT_CLK_MASTER | I2S_OPT_FRAME_CLK_MASTER,
+                .options =
+                    I2S_OPT_BIT_CLK_CONTROLLER | I2S_OPT_FRAME_CLK_CONTROLLER,
                 .frame_clk_freq = 48000,
                 .mem_slab = config->slab,
                 .block_size = config->slab->info.block_size,
@@ -481,24 +481,25 @@ int audio_init() {
 
     freq_est_init(&data->freq_est, &config->freq_est_cfg);
 
-    nrfx_egu_t egu = NRFX_EGU_INSTANCE(AUDIO_EGU_IDX);
+    IRQ_CONNECT(NRFX_IRQ_NUMBER_GET(NRF_EGU_INST_GET(AUDIO_EGU_IDX)),
+                AUDIO_EGU_IRQ_PRIO, nrfx_isr,
+                NRFX_CONCAT_3(nrfx_egu_, AUDIO_EGU_IDX, _irq_handler), 0);
 
-    IRQ_CONNECT(AUDIO_EGU_IRQ, AUDIO_EGU_IRQ_PRIO,
-                NRFX_EGU_INST_HANDLER_GET(AUDIO_EGU_IDX), 0, 0);
-
-    nrfx_err_t nerr =
-        nrfx_egu_init(&egu, 0 /* ignored */, audio_egu_handler, NULL);
-    if (NRFX_SUCCESS != nerr) {
-        LOG_ERR("failed to configure EGU for I2S (err %d)", nerr);
-        return -EALREADY;
+    ret = nrfx_egu_init(&audio_data.egu, AUDIO_EGU_IRQ_PRIO, audio_egu_handler,
+                        NULL);
+    if (ret) {
+        LOG_ERR("failed to configure EGU for I2S (err %d)", ret);
+        return ret;
     }
 
     if (AUDIO_SYNC_ENABLED) {
-        uint8_t i2s_dppi = sync_timer_get_i2s_dppi();
+        uint32_t domain_id = nrfx_gppi_domain_id_get((uint32_t)NRF_I2S0);
+        uint8_t i2s_dppi = sync_timer_get_i2s_gppi();
         nrf_i2s_publish_set(NRF_I2S0, NRF_I2S_EVENT_RXPTRUPD, i2s_dppi);
-        nrf_egu_subscribe_set(egu.p_reg, NRF_EGU_TASK_TRIGGER0, i2s_dppi);
-        nrfx_egu_int_enable(&egu, NRF_EGU_INT_TRIGGERED0);
-        nrfx_dppi_channel_enable(i2s_dppi);
+        nrf_egu_subscribe_set(audio_data.egu.p_reg, NRF_EGU_TASK_TRIGGER0,
+                              i2s_dppi);
+        nrfx_egu_int_enable(&audio_data.egu, NRF_EGU_INT_TRIGGERED0);
+        nrfx_gppi_channels_enable(domain_id, BIT(i2s_dppi));
     }
 
     ret = settings_load_subtree_direct("audio", audio_settings_load_cb, NULL);

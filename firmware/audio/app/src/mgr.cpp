@@ -277,6 +277,7 @@ bt_addr_le_t mgr_get_paired_address(void) {
     return addr;
 }
 
+/*
 int mgr_set_auto_connect(void) {
     int ret;
     bt_addr_le_t addr = mgr_get_paired_address();
@@ -298,6 +299,7 @@ int mgr_set_auto_connect(void) {
     }
     return ret;
 }
+*/
 
 template <typename T>
 CO_DEFINE(T*, mgr_loan_get_conn<T>, co_loan<T>& loan, struct bt_conn* conn,
@@ -655,7 +657,7 @@ CO_DEFINE(int, mgr_sync, const bt_addr_le_t& addr, bool cancel) {
     }
 
 exit:
-    bt_le_set_auto_conn(&addr, NULL);
+    // bt_le_set_auto_conn(&addr, NULL);
     if (sync) bt_le_per_adv_sync_delete(sync);
 
     CO_RETURN(ret);

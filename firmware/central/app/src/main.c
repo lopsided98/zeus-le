@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-#include <nrfx_clock.h>
 #include <zephyr/bluetooth/bluetooth.h>
+#include <zephyr/bluetooth/conn.h>
 #include <zephyr/bluetooth/uuid.h>
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/kernel.h>
@@ -30,6 +30,8 @@ enum central_state {
 };
 
 static const struct bt_data ad[] = {
+    BT_DATA(BT_DATA_NAME_COMPLETE, CONFIG_BT_DEVICE_NAME,
+            sizeof(CONFIG_BT_DEVICE_NAME) - 1),
     BT_DATA_BYTES(BT_DATA_UUID128_SOME, ZEUS_BT_UUID_VAL),
 };
 
@@ -43,9 +45,13 @@ static const struct central_config {
     .button_release_work = &central_button_release_work,
 };
 
+static void ext_adv_connected(struct bt_le_ext_adv *adv,
+                              struct bt_le_ext_adv_connected_info *info);
+
 static struct central_data {
     enum central_state state;
     struct bt_le_adv_param adv_param;
+    struct bt_le_ext_adv_cb adv_cb;
     struct bt_le_ext_adv *adv;
     struct gpio_callback button_release_cb;
     /// Whether the button has entered the released state at least once since
@@ -60,14 +66,44 @@ static struct central_data {
             .sid = 0,
             .secondary_max_skip = 0,
             .options = BT_LE_ADV_OPT_EXT_ADV | BT_LE_ADV_OPT_USE_IDENTITY |
-                       BT_LE_ADV_OPT_CONNECTABLE | BT_LE_ADV_OPT_USE_NAME |
-                       BT_LE_ADV_OPT_FILTER_CONN |
+                       BT_LE_ADV_OPT_CONN | BT_LE_ADV_OPT_FILTER_CONN |
                        BT_LE_ADV_OPT_FILTER_SCAN_REQ,
             .interval_min = BT_GAP_ADV_SLOW_INT_MIN,
             .interval_max = BT_GAP_ADV_SLOW_INT_MAX,
             .peer = NULL,
         },
+    .adv_cb = {.connected = ext_adv_connected},
     .button_boot_released = ATOMIC_INIT(0),
+};
+
+static void ext_adv_connected(struct bt_le_ext_adv *adv,
+                              struct bt_le_ext_adv_connected_info *info) {
+    // Restart connectable advertising after connection is established. This
+    // could fail if there are no more available unused connections, but this
+    // generally shouldn't happen because we limit connections to paired
+    // devices. If it does, advertising will restart when a connection is
+    // recycled.
+    int err = bt_le_ext_adv_start(adv, BT_LE_EXT_ADV_START_DEFAULT);
+    if (err) {
+        LOG_WRN("failed to restart advertising after connection (err %d)", err);
+    }
+}
+
+static void conn_recycled(void) {
+    // If we ran out of connections, we may need to restart advertising after a
+    // connection is recycled. Ignore EALREADY from the typical case where
+    // advertising is already running.
+    int err =
+        bt_le_ext_adv_start(central_data.adv, BT_LE_EXT_ADV_START_DEFAULT);
+    if (err && -EALREADY != err) {
+        LOG_ERR(
+            "failed to restart advertising after connection recycled (err %d)",
+            err);
+    }
+}
+
+BT_CONN_CB_DEFINE(conn_cb) = {
+    .recycled = conn_recycled,
 };
 
 static void add_bonded_addr_to_filter_list(const struct bt_bond_info *info,
@@ -84,7 +120,7 @@ static int connect_adv_init(void) {
 
     bt_foreach_bond(BT_ID_DEFAULT, add_bonded_addr_to_filter_list, NULL);
 
-    int ret = bt_le_ext_adv_create(&c->adv_param, NULL, &c->adv);
+    int ret = bt_le_ext_adv_create(&c->adv_param, &c->adv_cb, &c->adv);
     if (ret) {
         LOG_ERR("failed to create advertising set (err %d)", ret);
         return ret;
@@ -98,7 +134,7 @@ static int connect_adv_init(void) {
 
     ret = bt_le_ext_adv_start(c->adv, BT_LE_EXT_ADV_START_DEFAULT);
     if (ret) {
-        LOG_ERR("failed to start extended advertising (err %d)", ret);
+        LOG_ERR("failed to start advertising (err %d)", ret);
         return ret;
     }
 

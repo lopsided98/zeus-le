@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 Ben Wolsieffer
+ * Copyright (c) 2024-2026 Ben Wolsieffer
  *
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -17,7 +17,6 @@
 		zephyr,bt-hci = &bt_hci_ipc0;
 		nordic,802154-spinel-ipc = &ipc0;
 		zephyr,ieee802154 = &ieee802154;
-		zephyr,wifi = &wlan0;
 	};
 
 	aliases {
@@ -28,15 +27,25 @@
 
 	gpio_keys {
 		compatible = "gpio-keys";
+
 		button: button {
 			label = "Button";
 			gpios = <&gpio1 14 GPIO_ACTIVE_LOW>;
 			zephyr,code = <INPUT_KEY_0>;
 		};
 	};
+
+	nrf_radio_coex: coex {
+		status = "okay";
+		compatible = "nordic,nrf7002-coex";
+		req-gpios = <&gpio0 28 GPIO_ACTIVE_HIGH>;
+		status0-gpios = <&gpio0 30 GPIO_ACTIVE_HIGH>;
+		grant-gpios = <&gpio0 24 (GPIO_PULL_DOWN | GPIO_ACTIVE_LOW)>;
+		swctrl1-gpios = <&gpio0 29 GPIO_ACTIVE_HIGH>;
+	};
 };
 
-&clock {
+&hfclkaudio {
 	hfclkaudio-frequency = <12288000>;
 };
 
@@ -50,6 +59,10 @@
 
 &vregh {
 	status = "okay";
+};
+
+&lfxo {
+	load-capacitors = "external";
 };
 
 &adc {
@@ -178,13 +191,6 @@
 	clock-source = "ACLK";
 };
 
-&qspi {
-	status = "okay";
-	pinctrl-0 = <&qspi_default>;
-	pinctrl-1 = <&qspi_sleep>;
-	pinctrl-names = "default", "sleep";
-};
-
 &spi4 {
 	compatible = "nordic,nrf-spim";
 	status = "okay";
@@ -203,6 +209,7 @@
 
 		sdmmc {
 			compatible = "zephyr,sdmmc-disk";
+			disk-name = "SD_raw";
 			status = "okay";
 		};
 
@@ -214,6 +221,11 @@
 };
 
 &qspi {
+	status = "okay";
+	pinctrl-0 = <&qspi_default>;
+	pinctrl-1 = <&qspi_sleep>;
+	pinctrl-names = "default", "sleep";
+
 	nrf70: nrf7002@1 {
 		compatible = "nordic,nrf7002-qspi";
 		status = "okay";
@@ -224,10 +236,6 @@
 		iovdd-ctrl-gpios = <&gpio0 31 GPIO_ACTIVE_HIGH>;
 		bucken-gpios = <&gpio0 12 GPIO_ACTIVE_HIGH>;
 		host-irq-gpios = <&gpio0 23 GPIO_ACTIVE_HIGH>;
-		req-gpios = <&gpio0 28 GPIO_ACTIVE_HIGH>;
-		status0-gpios = <&gpio0 30 GPIO_ACTIVE_HIGH>;
-		grant-gpios = <&gpio0 24 (GPIO_PULL_DOWN | GPIO_ACTIVE_LOW)>;
-		swctrl1-gpios = <&gpio0 29 GPIO_ACTIVE_HIGH>;
 
 		wifi-max-tx-pwr-2g-dsss = <21>;
 		wifi-max-tx-pwr-2g-mcs0 = <16>;
@@ -240,39 +248,12 @@
 		wifi-max-tx-pwr-5g-high-mcs0 = <13>;
 		wifi-max-tx-pwr-5g-high-mcs7 = <13>;
 
-		wlan0: wlan {
+		wlan0: wlan0 {
 			compatible = "nordic,wlan";
 		};
-	};
-};
 
-&flash0 {
-
-	partitions {
-		compatible = "fixed-partitions";
-		#address-cells = <1>;
-		#size-cells = <1>;
-
-		boot_partition: partition@0 {
-			label = "mcuboot";
-			reg = <0x00000000 0x00010000>;
-		};
-		slot0_partition: partition@10000 {
-			label = "image-0";
-		};
-		slot0_ns_partition: partition@50000 {
-			label = "image-0-nonsecure";
-		};
-		slot1_partition: partition@80000 {
-			label = "image-1";
-		};
-		slot1_ns_partition: partition@c0000 {
-			label = "image-1-nonsecure";
-		};
-		/* 0xf0000 to 0xf7fff reserved for TF-M partitions */
-		storage_partition: partition@f8000 {
-			label = "storage";
-			reg = <0x000f8000 0x00008000>;
+		wlan1: wlan1 {
+			compatible = "nordic,wlan";
 		};
 	};
 };
@@ -285,26 +266,3 @@ zephyr_udc0: &usbd {
 	compatible = "nordic,nrf-usbd";
 	status = "okay";
 };
-
-/ {
-	reserved-memory {
-		#address-cells = <1>;
-		#size-cells = <1>;
-		ranges;
-
-		sram0_image: image@20000000 {
-			/* Zephyr image(s) memory */
-		};
-
-		sram0_s: image_s@20000000 {
-			/* Secure image memory */
-		};
-
-		sram0_ns: image_ns@20040000 {
-			/* Non-Secure image memory */
-		};
-	};
-};
-
-/* Include partition configuration file */
-#include "zeus_le_nrf5340_cpuapp_partition_conf.dts"

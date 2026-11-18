@@ -13,9 +13,11 @@ supported:
   - i2c
   - i2s
   - pwm
-  - qspi
-  - spi
-  - uart
   - watchdog
   - usb_device
+  - usbd
   - netif:openthread
+  - spi
+  - adc
+  - counter
+vendor: custom

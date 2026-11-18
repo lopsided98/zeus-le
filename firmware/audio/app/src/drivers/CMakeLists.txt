@@ -3,9 +3,6 @@
 
 add_subdirectory_ifdef(CONFIG_DISK_DRIVERS disk)
 
-target_sources_ifdef(CONFIG_AUDIO_DUMMY_CODEC app PRIVATE
-    dummy_codec.c
-)
 target_sources_ifdef(CONFIG_AUDIO_SGTL5000 app PRIVATE
     sgtl5000.c
 )
