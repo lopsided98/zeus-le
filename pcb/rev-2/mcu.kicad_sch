@@ -5617,6 +5617,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C3902158"
+			(at 257.81 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "e5718ddf-4e27-439b-9d2f-4db2f26a3168")
 		)
@@ -6323,6 +6334,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" ""
+			(at 233.68 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "a6a125e0-6491-47d8-8f30-35ffb8e31544")
 		)
@@ -6631,7 +6653,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, I2C pull-up"
+		(property "Description" "Resistor, pull-down"
 			(at 130.81 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -6642,7 +6664,18 @@
 				)
 			)
 		)
-		(property "manf#" "RC0402FR-131K21L"
+		(property "manf#" "WR04X1003FTL"
+			(at 130.81 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C163806"
 			(at 130.81 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -6736,6 +6769,17 @@
 			)
 		)
 		(property "manf#" "RC0402FR-131K21L"
+			(at 60.96 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C3920610"
 			(at 60.96 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -6918,6 +6962,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C3920610"
+			(at 50.8 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9a2a2bd5-7f7b-4c68-a6f0-5cd1ec94e80f")
 		)
@@ -7077,6 +7132,17 @@
 			)
 		)
 		(property "manf#" "BD125-10-A-0305-0580-L-B"
+			(at 252.73 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C5886427"
 			(at 252.73 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -7339,7 +7405,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, I2C pull-up"
+		(property "Description" "Resistor, pull-down"
 			(at 144.78 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -7350,7 +7416,18 @@
 				)
 			)
 		)
-		(property "manf#" "RC0402FR-131K21L"
+		(property "manf#" "WR04X1003FTL"
+			(at 144.78 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C163806"
 			(at 144.78 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -7530,6 +7607,17 @@
 			)
 		)
 		(property "digikey#" "1914-WT02C40CCT-ND"
+			(at 97.79 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" ""
 			(at 97.79 48.26 0)
 			(hide yes)
 			(show_name no)

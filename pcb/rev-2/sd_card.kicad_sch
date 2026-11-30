@@ -2938,6 +2938,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C2076494"
+			(at 115.57 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2b83ef82-eb07-4dde-bacd-f0751886b0ec")
 		)
@@ -3018,7 +3029,18 @@
 				)
 			)
 		)
-		(property "manf#" "AP21510FM-7 "
+		(property "manf#" "AP21510FM-7"
+			(at 85.09 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C780752"
 			(at 85.09 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -3215,6 +3237,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C2076494"
+			(at 95.25 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "69e064da-1790-4ad8-85cb-25cb90e4015d")
 		)
@@ -3297,6 +3330,17 @@
 			)
 		)
 		(property "manf#" "CR0402-JW-103GLF"
+			(at 85.09 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C2076494"
 			(at 85.09 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -3399,6 +3443,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C163806"
+			(at 73.66 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "764e0503-8f80-4ec3-adc4-33d0fb3e67ce")
 		)
@@ -3479,6 +3534,17 @@
 			)
 		)
 		(property "manf#" "MSD-1-A"
+			(at 214.63 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C20619272"
 			(at 214.63 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -3595,6 +3661,17 @@
 			)
 		)
 		(property "manf#" "WR04X1003FTL"
+			(at 133.35 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C163806"
 			(at 133.35 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -3765,6 +3842,17 @@
 			)
 		)
 		(property "manf#" "GRM188R61A106ME69D"
+			(at 44.45 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C90053"
 			(at 44.45 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -4101,6 +4189,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C90053"
+			(at 118.11 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "c1a42d0c-ffbd-43e5-a11b-3e23df64193f")
 		)
@@ -4192,6 +4291,17 @@
 			)
 		)
 		(property "digikey#" "296-25802-1-ND"
+			(at 156.21 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C2863873"
 			(at 156.21 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -4327,6 +4437,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C2076494"
+			(at 143.51 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4498cb76-1831-4703-bce9-9cba73418ce8")
 		)
@@ -4419,6 +4540,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C2076494"
+			(at 143.51 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "bf8e7155-fcff-41ea-86b5-3b9589a0c84b")
 		)
@@ -4501,6 +4633,17 @@
 			)
 		)
 		(property "manf#" "CR0402-JW-103GLF"
+			(at 105.41 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C2076494"
 			(at 105.41 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -4672,6 +4815,17 @@
 			)
 		)
 		(property "manf#" "CL05A104KA5NNNC"
+			(at 104.14 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C100072"
 			(at 104.14 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -4920,6 +5074,17 @@
 			)
 		)
 		(property "manf#" "CL05A104KA5NNNC"
+			(at 58.42 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C100072"
 			(at 58.42 87.63 0)
 			(hide yes)
 			(show_name no)
