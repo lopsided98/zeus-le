@@ -711,7 +711,7 @@
 							)
 						)
 					)
-					(number "S1"
+					(number "SH"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1132,7 +1132,7 @@
 				)
 			)
 			(property "Description" "Unpolarized capacitor, small symbol"
-				(at 0 0 0)
+				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -1182,7 +1182,7 @@
 						(xy -1.524 -0.508) (xy 1.524 -0.508)
 					)
 					(stroke
-						(width 0.3302)
+						(width 0.3048)
 						(type default)
 					)
 					(fill
@@ -2105,7 +2105,7 @@
 				(offset 0)
 				(hide yes)
 			)
-			(exclude_from_sim yes)
+			(exclude_from_sim no)
 			(in_bom no)
 			(on_board yes)
 			(in_pos_files yes)
@@ -2142,7 +2142,7 @@
 				)
 			)
 			(property "Datasheet" ""
-				(at 0 0 0)
+				(at 0 -7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -2153,7 +2153,7 @@
 				)
 			)
 			(property "Description" "Solder Jumper, 2-pole, open"
-				(at 0 0 0)
+				(at 0 -5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -2191,7 +2191,7 @@
 						(xy -0.254 1.016) (xy -0.254 -1.016)
 					)
 					(stroke
-						(width 0)
+						(width 0.1524)
 						(type default)
 					)
 					(fill
@@ -2203,19 +2203,7 @@
 					(mid -1.2656 0)
 					(end -0.254 1.016)
 					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start -0.254 -1.016)
-					(mid -1.2656 0)
-					(end -0.254 1.016)
-					(stroke
-						(width 0)
+						(width 0.1524)
 						(type default)
 					)
 					(fill
@@ -2227,19 +2215,7 @@
 					(mid 1.2656 0)
 					(end 0.254 -1.016)
 					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 0.254 1.016)
-					(mid 1.2656 0)
-					(end 0.254 -1.016)
-					(stroke
-						(width 0)
+						(width 0.1524)
 						(type default)
 					)
 					(fill
@@ -2251,7 +2227,7 @@
 						(xy 0.254 1.016) (xy 0.254 -1.016)
 					)
 					(stroke
-						(width 0)
+						(width 0.1524)
 						(type default)
 					)
 					(fill
@@ -2261,8 +2237,8 @@
 			)
 			(symbol "SolderJumper_2_Open_1_1"
 				(pin passive line
-					(at -3.81 0 0)
-					(length 2.54)
+					(at -5.08 0 0)
+					(length 3.81)
 					(name "A"
 						(effects
 							(font
@@ -2279,8 +2255,8 @@
 					)
 				)
 				(pin passive line
-					(at 3.81 0 180)
-					(length 2.54)
+					(at 5.08 0 180)
+					(length 3.81)
 					(name "B"
 						(effects
 							(font
@@ -2304,7 +2280,7 @@
 				(offset 0)
 				(hide yes)
 			)
-			(exclude_from_sim yes)
+			(exclude_from_sim no)
 			(in_bom no)
 			(on_board yes)
 			(in_pos_files yes)
@@ -2341,7 +2317,7 @@
 				)
 			)
 			(property "Datasheet" ""
-				(at 0 0 0)
+				(at 0 -15.24 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -2352,8 +2328,30 @@
 				)
 			)
 			(property "Description" "Solder Jumper, 3-pole, open"
-				(at 0 0 0)
+				(at 0 -12.7 0)
 				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property private "KLC_S5.1" "This is a generic symbol, it has fp-filter, but no default footprint"
+				(at 0 -17.78 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property private "KLC_S3.3" "Graphical-Symbol: thickness is 6mm, fill is background"
+				(at 0 -20.32 0)
+				(show_name yes)
 				(do_not_autoplace no)
 				(hide yes)
 				(effects
@@ -2402,7 +2400,7 @@
 						(xy -1.016 1.016) (xy -1.016 -1.016)
 					)
 					(stroke
-						(width 0)
+						(width 0.1524)
 						(type default)
 					)
 					(fill
@@ -2414,19 +2412,7 @@
 					(mid -2.0276 0)
 					(end -1.016 1.016)
 					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start -1.016 -1.016)
-					(mid -2.0276 0)
-					(end -1.016 1.016)
-					(stroke
-						(width 0)
+						(width 0.1524)
 						(type default)
 					)
 					(fill
@@ -2437,7 +2423,7 @@
 					(start -0.508 1.016)
 					(end 0.508 -1.016)
 					(stroke
-						(width 0)
+						(width 0.1524)
 						(type default)
 					)
 					(fill
@@ -2461,19 +2447,7 @@
 					(mid 2.0276 0)
 					(end 1.016 -1.016)
 					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 1.016 1.016)
-					(mid 2.0276 0)
-					(end 1.016 -1.016)
-					(stroke
-						(width 0)
+						(width 0.1524)
 						(type default)
 					)
 					(fill
@@ -2485,7 +2459,7 @@
 						(xy 1.016 1.016) (xy 1.016 -1.016)
 					)
 					(stroke
-						(width 0)
+						(width 0.1524)
 						(type default)
 					)
 					(fill
@@ -4704,16 +4678,6 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 34.29) (xy 241.3 34.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "019aefc0-8a5f-452a-b18a-7533d540cd8c")
-	)
-	(wire
-		(pts
 			(xy 231.14 92.71) (xy 228.6 92.71)
 		)
 		(stroke
@@ -4944,6 +4908,16 @@
 	)
 	(wire
 		(pts
+			(xy 238.76 34.29) (xy 240.03 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "27cbabe4-0c80-48c4-9f38-51783bdba87c")
+	)
+	(wire
+		(pts
 			(xy 186.69 93.98) (xy 186.69 92.71)
 		)
 		(stroke
@@ -4971,6 +4945,16 @@
 			(type default)
 		)
 		(uuid "2aadc724-1d7d-4343-8568-04f4e32d72bb")
+	)
+	(wire
+		(pts
+			(xy 46.99 88.9) (xy 46.99 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2cd283c4-6d5a-4fd4-a338-6f6c8bdd5ee6")
 	)
 	(wire
 		(pts
@@ -5201,6 +5185,16 @@
 			(type default)
 		)
 		(uuid "534b9fa2-0586-4153-b2ac-aa8e1dce6ddd")
+	)
+	(wire
+		(pts
+			(xy 250.19 34.29) (xy 257.81 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "55190999-84df-4539-b6a9-aa262619cf74")
 	)
 	(wire
 		(pts
@@ -5474,6 +5468,16 @@
 	)
 	(wire
 		(pts
+			(xy 264.16 43.18) (xy 264.16 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "80839ad5-b82c-46f3-bbce-04edbdde89da")
+	)
+	(wire
+		(pts
 			(xy 254 144.78) (xy 247.65 144.78)
 		)
 		(stroke
@@ -5621,16 +5625,6 @@
 			(type default)
 		)
 		(uuid "9361059a-a997-4a77-9f79-e0558793d852")
-	)
-	(wire
-		(pts
-			(xy 248.92 34.29) (xy 257.81 34.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "95d07516-a887-43bb-84c9-b317407e03e4")
 	)
 	(wire
 		(pts
@@ -5841,6 +5835,16 @@
 			(type default)
 		)
 		(uuid "b13a9679-bd50-438b-ba98-0d7e5945ecc9")
+	)
+	(wire
+		(pts
+			(xy 205.74 69.85) (xy 205.74 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b63564f9-c0e5-44b4-9786-7e84de25f2d1")
 	)
 	(wire
 		(pts
@@ -6964,13 +6968,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 156.21 104.14 0)
+			(at 158.75 100.3299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -7301,13 +7306,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 156.21 34.29 0)
+			(at 158.75 30.4799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -7379,13 +7385,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 64.77 115.57 0)
+			(at 67.31 111.7599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -7664,13 +7671,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 237.49 97.79 0)
+			(at 240.03 93.9799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -7742,13 +7750,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 238.76 120.65 0)
+			(at 241.3 116.8399 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -7799,6 +7808,7 @@
 	(symbol
 		(lib_id "power:GND")
 		(at 186.69 100.33 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7806,7 +7816,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "34fd9f44-983e-407f-b2b3-09e9b201f5f9")
 		(property "Reference" "#PWR021"
 			(at 186.69 106.68 0)
@@ -7820,13 +7829,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 186.69 105.41 0)
+			(at 184.15 101.5999 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -7906,7 +7916,7 @@
 				)
 			)
 		)
-		(property "Footprint" "zeus-le:Kinetic_WLCSP-12_1.94x1.28mm_Layout4x3_P0.4mm_Ball0.25mm_Pad0.25mm_NSMD"
+		(property "Footprint" "zeus-le:Kinetic_WLCSP-12_1.94x1.28mm_Layout4x3_P0.4mm_Ball0.25mm_Pad0.25mm_SMD"
 			(at 140.208 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -8008,7 +8018,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 46.99 92.71 0)
+		(at 46.99 88.9 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8019,7 +8029,7 @@
 		(fields_autoplaced yes)
 		(uuid "47e26854-9edf-4a56-87dc-3cd7cbd79ab6")
 		(property "Reference" "#FLG02"
-			(at 46.99 90.805 0)
+			(at 46.99 86.995 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8030,17 +8040,18 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 46.99 87.63 0)
+			(at 49.53 87.6299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
-			(at 46.99 92.71 0)
+			(at 46.99 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8051,7 +8062,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 46.99 92.71 0)
+			(at 46.99 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8062,7 +8073,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 46.99 92.71 0)
+			(at 46.99 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8219,7 +8230,7 @@
 				)
 			)
 		)
-		(property "Footprint" "zeus-le:Texas_DSBGA-20_1.615x2.015mm_Layout4x5_P0.4mm_NSMD"
+		(property "Footprint" "zeus-le:Texas_DSBGA-20_1.615x2.015mm_Layout4x5_P0.4mm_SMD"
 			(at 213.614 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -8665,13 +8676,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 137.16 121.92 0)
+			(at 139.7 118.1099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -8743,13 +8755,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 251.46 115.57 0)
+			(at 254 111.7599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -8925,13 +8938,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 264.16 113.03 0)
+			(at 266.7 109.2199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -9003,14 +9017,13 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 194.31 115.5699 90)
+			(at 196.85 111.76 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" ""
@@ -9164,7 +9177,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 264.16 45.72 0)
+		(at 264.16 43.18 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9172,10 +9185,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "674b05b7-4d2a-41d5-a179-faed11cdc2cc")
 		(property "Reference" "#FLG04"
-			(at 264.16 43.815 0)
+			(at 264.16 41.275 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9186,17 +9198,18 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 264.16 40.64 0)
+			(at 266.7 41.9099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
-			(at 264.16 45.72 0)
+			(at 264.16 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9207,7 +9220,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 264.16 45.72 0)
+			(at 264.16 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9218,7 +9231,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 264.16 45.72 0)
+			(at 264.16 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9343,13 +9356,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 181.61 34.29 0)
+			(at 184.15 30.4799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -9500,13 +9514,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 121.92 59.69 0)
+			(at 124.46 55.8799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -10318,7 +10333,7 @@
 		(fields_autoplaced yes)
 		(uuid "891f417b-0b4e-4aea-9394-63295f12a7ff")
 		(property "Reference" "C5"
-			(at 158.75 95.2562 0)
+			(at 158.75 95.2499 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10329,7 +10344,7 @@
 			)
 		)
 		(property "Value" "2.2µF"
-			(at 158.75 97.7962 0)
+			(at 158.75 97.7899 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10433,13 +10448,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 91.44 34.29 0)
+			(at 93.98 30.4799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -10500,7 +10516,7 @@
 		(fields_autoplaced yes)
 		(uuid "929d106a-7a45-47e4-b7d8-9ba975ff77bb")
 		(property "Reference" "C3"
-			(at 116.84 95.2562 0)
+			(at 116.84 95.2499 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10511,7 +10527,7 @@
 			)
 		)
 		(property "Value" "1µF"
-			(at 116.84 97.7962 0)
+			(at 116.84 97.7899 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10822,13 +10838,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 71.12 148.59 0)
+			(at 73.66 144.7799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -10900,13 +10917,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 168.91 34.29 0)
+			(at 171.45 30.4799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -11137,7 +11155,7 @@
 		(pin "B4"
 			(uuid "892c74f3-ca42-437b-9397-222153187406")
 		)
-		(pin "S1"
+		(pin "SH"
 			(uuid "8e2218a1-fd4c-4de3-afad-50091de4fece")
 		)
 		(pin "A12"
@@ -11707,13 +11725,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 180.34 83.82 0)
+			(at 182.88 80.0099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -11965,13 +11984,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 234.95 137.16 0)
+			(at 237.49 133.3499 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -12043,13 +12063,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 77.47 34.29 0)
+			(at 80.01 30.4799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -12129,7 +12150,7 @@
 				)
 			)
 		)
-		(property "Footprint" "zeus-le:Richtek_WLCSP-15_1.4x2.3mm_Layout3x5_P0.4mm_NSMD"
+		(property "Footprint" "zeus-le:Richtek_WLCSP-15_1.4x2.3mm_Layout3x5_P0.4mm_SMD"
 			(at 129.286 19.304 0)
 			(hide yes)
 			(show_name no)
@@ -12540,13 +12561,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 107.95 50.8 0)
+			(at 110.49 46.9899 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -12880,13 +12902,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 83.82 109.22 0)
+			(at 86.36 105.4099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -13220,7 +13243,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 205.74 74.93 0)
+		(at 205.74 69.85 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13231,7 +13254,7 @@
 		(fields_autoplaced yes)
 		(uuid "f992958b-10f4-4ba3-b5d5-cbec61981edf")
 		(property "Reference" "#FLG03"
-			(at 205.74 73.025 0)
+			(at 205.74 67.945 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13242,17 +13265,18 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 205.74 69.85 0)
+			(at 208.28 68.5799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
-			(at 205.74 74.93 0)
+			(at 205.74 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13263,7 +13287,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 205.74 74.93 0)
+			(at 205.74 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13274,7 +13298,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 205.74 74.93 0)
+			(at 205.74 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13320,13 +13344,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 29.21 142.24 0)
+			(at 31.75 138.4299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -13398,13 +13423,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 114.3 104.14 0)
+			(at 116.84 100.3299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""

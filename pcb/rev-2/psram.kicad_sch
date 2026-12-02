@@ -66,7 +66,7 @@
 				)
 			)
 			(property "Description" "Unpolarized capacitor, small symbol"
-				(at 0 0 0)
+				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -116,7 +116,7 @@
 						(xy -1.524 -0.508) (xy 1.524 -0.508)
 					)
 					(stroke
-						(width 0.3302)
+						(width 0.3048)
 						(type default)
 					)
 					(fill
@@ -1264,13 +1264,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 160.02 109.22 0)
+			(at 162.56 105.4099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -1640,7 +1641,7 @@
 		(fields_autoplaced yes)
 		(uuid "6bf6d328-0c36-4541-a164-68b1798f09d1")
 		(property "Reference" "C35"
-			(at 177.8 60.9662 0)
+			(at 177.8 60.9599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1651,7 +1652,7 @@
 			)
 		)
 		(property "Value" "2.2µF"
-			(at 177.8 63.5062 0)
+			(at 177.8 63.4999 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1755,13 +1756,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 186.69 107.95 0)
+			(at 189.23 104.1399 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -1912,13 +1914,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 170.18 109.22 0)
+			(at 172.72 105.4099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -2219,13 +2222,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 149.86 109.22 0)
+			(at 152.4 105.4099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -2297,13 +2301,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 175.26 72.39 0)
+			(at 177.8 68.5799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""

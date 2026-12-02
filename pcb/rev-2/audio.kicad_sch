@@ -311,7 +311,7 @@
 				)
 			)
 			(property "Description" "Unpolarized capacitor, small symbol"
-				(at 0 0 0)
+				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -361,7 +361,7 @@
 						(xy -1.524 -0.508) (xy 1.524 -0.508)
 					)
 					(stroke
-						(width 0.3302)
+						(width 0.3048)
 						(type default)
 					)
 					(fill
@@ -3530,7 +3530,7 @@
 		(fields_autoplaced yes)
 		(uuid "28b0274f-b3ee-4ec7-a870-e2615c321fe7")
 		(property "Reference" "C23"
-			(at 133.35 36.8362 0)
+			(at 133.35 36.8299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3541,7 +3541,7 @@
 			)
 		)
 		(property "Value" "0.1µF"
-			(at 133.35 39.3762 0)
+			(at 133.35 39.3699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3634,7 +3634,7 @@
 		(fields_autoplaced yes)
 		(uuid "32ac74cc-28e8-4ac6-b7b5-3989d95d0def")
 		(property "Reference" "C24"
-			(at 218.44 69.8562 0)
+			(at 218.44 69.8499 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3645,7 +3645,7 @@
 			)
 		)
 		(property "Value" "0.1µF"
-			(at 218.44 72.3962 0)
+			(at 218.44 72.3899 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3749,13 +3749,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 46.99 102.87 0)
+			(at 49.53 99.0599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -4074,7 +4075,7 @@
 		(fields_autoplaced yes)
 		(uuid "6843c45c-7b23-4099-9bb4-8a617f423688")
 		(property "Reference" "C28"
-			(at 273.05 58.4262 0)
+			(at 273.05 58.4199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4085,7 +4086,7 @@
 			)
 		)
 		(property "Value" "2.2µF"
-			(at 273.05 60.9662 0)
+			(at 273.05 60.9599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4255,7 +4256,7 @@
 		(fields_autoplaced yes)
 		(uuid "80ca88ad-cac6-44bc-86bf-ef2cdea07a96")
 		(property "Reference" "C26"
-			(at 245.11 64.7762 0)
+			(at 245.11 64.7699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4266,7 +4267,7 @@
 			)
 		)
 		(property "Value" "0.1µF"
-			(at 245.11 67.3162 0)
+			(at 245.11 67.3099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4359,7 +4360,7 @@
 		(fields_autoplaced yes)
 		(uuid "80e0c6af-1e0f-48b8-a47f-10dfc22a0e1f")
 		(property "Reference" "C25"
-			(at 231.14 69.8562 0)
+			(at 231.14 69.8499 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4370,7 +4371,7 @@
 			)
 		)
 		(property "Value" "10µF"
-			(at 231.14 72.3962 0)
+			(at 231.14 72.3899 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4474,13 +4475,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 73.66 90.17 0)
+			(at 76.2 86.3599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -4824,7 +4826,7 @@
 		(fields_autoplaced yes)
 		(uuid "8c8fa768-003d-46ad-b1bf-be8e50059d13")
 		(property "Reference" "C21"
-			(at 120.65 36.8362 0)
+			(at 120.65 36.8299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4835,7 +4837,7 @@
 			)
 		)
 		(property "Value" "2.2µF"
-			(at 120.65 39.3762 0)
+			(at 120.65 39.3699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4939,13 +4941,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 38.1 102.87 0)
+			(at 40.64 99.0599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -5017,13 +5020,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 29.21 102.87 0)
+			(at 31.75 99.0599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -5095,13 +5099,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 215.9 78.74 0)
+			(at 218.44 74.9299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -5241,7 +5246,7 @@
 		(fields_autoplaced yes)
 		(uuid "abb5570c-6f8b-4e60-bbce-bd521cbdb4ad")
 		(property "Reference" "C20"
-			(at 121.92 52.0762 0)
+			(at 121.92 52.0699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5252,7 +5257,7 @@
 			)
 		)
 		(property "Value" "10µF"
-			(at 121.92 54.6162 0)
+			(at 121.92 54.6099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5356,13 +5361,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 270.51 67.31 0)
+			(at 273.05 63.4999 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -5423,7 +5429,7 @@
 		(fields_autoplaced yes)
 		(uuid "af0dc6c0-1a56-4eb7-8562-11d211889f53")
 		(property "Reference" "C17"
-			(at 63.5063 69.85 90)
+			(at 63.5 69.85 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5433,7 +5439,7 @@
 			)
 		)
 		(property "Value" "1µF"
-			(at 63.5063 72.39 90)
+			(at 63.5 72.39 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5635,7 +5641,7 @@
 		(fields_autoplaced yes)
 		(uuid "bfc7eb98-2af4-42ee-af64-3f1f0658fe10")
 		(property "Reference" "C22"
-			(at 133.35 52.0762 0)
+			(at 133.35 52.0699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5646,7 +5652,7 @@
 			)
 		)
 		(property "Value" "0.1µF"
-			(at 133.35 54.6162 0)
+			(at 133.35 54.6099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5757,7 +5763,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6"
+		(property "Footprint" "zeus-le:Diodes_SOT-363"
 			(at 77.47 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -6033,7 +6039,7 @@
 		(fields_autoplaced yes)
 		(uuid "e102ad5c-3784-46ca-9159-38c9ed7eebef")
 		(property "Reference" "C27"
-			(at 257.81 64.7762 0)
+			(at 257.81 64.7699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6044,7 +6050,7 @@
 			)
 		)
 		(property "Value" "10µF"
-			(at 257.81 67.3162 0)
+			(at 257.81 67.3099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6137,7 +6143,7 @@
 		(fields_autoplaced yes)
 		(uuid "e1c572e5-393a-4d62-b688-f16559b9cbba")
 		(property "Reference" "C18"
-			(at 63.5063 82.55 90)
+			(at 63.5 82.55 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6147,7 +6153,7 @@
 			)
 		)
 		(property "Value" "1µF"
-			(at 63.5063 85.09 90)
+			(at 63.5 85.09 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6250,13 +6256,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 208.28 92.71 0)
+			(at 210.82 88.8999 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -6432,13 +6439,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 255.27 73.66 0)
+			(at 257.81 69.8499 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -6499,7 +6507,7 @@
 		(fields_autoplaced yes)
 		(uuid "ec778e81-0f77-4d74-9400-0f603aceaf81")
 		(property "Reference" "C19"
-			(at 63.5063 95.25 90)
+			(at 63.5 95.25 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6509,7 +6517,7 @@
 			)
 		)
 		(property "Value" "1µF"
-			(at 63.5063 97.79 90)
+			(at 63.5 97.79 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6716,13 +6724,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 228.6 78.74 0)
+			(at 231.14 74.9299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -6794,13 +6803,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 242.57 73.66 0)
+			(at 245.11 69.8499 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""

@@ -66,7 +66,7 @@
 				)
 			)
 			(property "Description" "Unpolarized capacitor, small symbol"
-				(at 0 0 0)
+				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -116,7 +116,7 @@
 						(xy -1.524 -0.508) (xy 1.524 -0.508)
 					)
 					(stroke
-						(width 0.3302)
+						(width 0.3048)
 						(type default)
 					)
 					(fill
@@ -1607,7 +1607,7 @@
 		(fields_autoplaced yes)
 		(uuid "1e235648-989b-41d3-b514-9f16eaaa1ab5")
 		(property "Reference" "U10"
-			(at 130.4641 85.09 0)
+			(at 130.4133 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1618,7 +1618,7 @@
 			)
 		)
 		(property "Value" "LP5810ADSDR"
-			(at 130.4641 87.63 0)
+			(at 130.4133 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1899,13 +1899,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 128.27 119.38 0)
+			(at 130.81 115.5699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -1966,7 +1967,7 @@
 		(fields_autoplaced yes)
 		(uuid "f20011ff-0dd4-46e2-bf01-1fe2552343bb")
 		(property "Reference" "C34"
-			(at 119.38 76.2062 0)
+			(at 119.38 76.1999 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1977,7 +1978,7 @@
 			)
 		)
 		(property "Value" "2.2µF"
-			(at 119.38 78.7462 0)
+			(at 119.38 78.7399 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
