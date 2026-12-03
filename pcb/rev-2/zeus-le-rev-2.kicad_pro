@@ -720,13 +720,13 @@
           "group_by": false,
           "label": "digikey#",
           "name": "digikey#",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
           "label": "mouser#",
           "name": "mouser#",
-          "show": false
+          "show": true
         }
       ],
       "filter_string": "",
