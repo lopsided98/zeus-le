@@ -231,12 +231,12 @@ static int codec_configure_dai(const struct device *dev, audio_dai_cfg_t *cfg) {
 
     uint16_t val = FIELD_PREP(CHIP_I2S_CTRL_I2S_MODE,
                               CHIP_I2S_CTRL_I2S_MODE_I2S_LEFT_JUSTIFIED);
-    if ((cfg->i2s.options & I2S_OPT_BIT_CLK_SLAVE) &&
-        (cfg->i2s.options & I2S_OPT_FRAME_CLK_SLAVE)) {
+    if ((cfg->i2s.options & I2S_OPT_BIT_CLK_TARGET) &&
+        (cfg->i2s.options & I2S_OPT_FRAME_CLK_TARGET)) {
         val |= CHIP_I2S_CTRL_MS;
-    } else if ((cfg->i2s.options & I2S_OPT_BIT_CLK_SLAVE) ||
-               (cfg->i2s.options & I2S_OPT_FRAME_CLK_SLAVE)) {
-        LOG_ERR("Master/slave status for bit clock and frame clock must match");
+    } else if ((cfg->i2s.options & I2S_OPT_BIT_CLK_TARGET) ||
+               (cfg->i2s.options & I2S_OPT_FRAME_CLK_TARGET)) {
+        LOG_ERR("Controller/target status for bit clock and frame clock must match");
         return -EINVAL;
     }
 
