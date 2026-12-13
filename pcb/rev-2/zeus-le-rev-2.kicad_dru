@@ -69,7 +69,7 @@
 
 (rule "PTH annular ring width"
 	(layer outer)
-	(condition "A.Type == 'Pad' && A.isPlated()")
+	(condition "A.Type == 'Pad' && A.isPlated() && A.Fabrication_Property != 'Heatsink pad'")
 	(constraint annular_width (min 0.2mm))
 )
 

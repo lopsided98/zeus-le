@@ -1573,6 +1573,17 @@
 				)
 			)
 		)
+		(property "mouser#" ""
+			(at 161.29 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "42046530-3310-4b0b-bd29-30a1c6486b90")
 		)
@@ -1673,6 +1684,17 @@
 			)
 		)
 		(property "LCSC Part #" "C22404672"
+			(at 128.27 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" ""
 			(at 128.27 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -2033,6 +2055,17 @@
 			)
 		)
 		(property "LCSC Part #" "C385031"
+			(at 116.84 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" ""
 			(at 116.84 77.47 0)
 			(hide yes)
 			(show_name no)

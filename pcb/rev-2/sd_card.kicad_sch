@@ -1767,6 +1767,26 @@
 			(embedded_fonts no)
 		)
 	)
+	(text_box "Powering off SD card requires disabling SPI bus drivers to prevent back-powering through the I/O pins. Zephyr makes this difficult, so it is not current implemented, but we might as well keep the power switch for future use."
+		(exclude_from_sim no)
+		(at 70.485 57.785 0)
+		(size 48.895 12.1268)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "5a01b927-ed43-4a5f-9308-cf2b67313733")
+	)
 	(junction
 		(at 95.25 33.02)
 		(diameter 0)
@@ -2927,7 +2947,7 @@
 				)
 			)
 		)
-		(property "manf#" "CR0402-JW-103GLF"
+		(property "manf#" "RC0402FR-0710KL"
 			(at 115.57 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -2938,7 +2958,18 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C2076494"
+		(property "LCSC Part #" "C60490"
+			(at 115.57 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" ""
 			(at 115.57 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -3041,6 +3072,17 @@
 			)
 		)
 		(property "LCSC Part #" "C780752"
+			(at 85.09 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" ""
 			(at 85.09 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -3226,7 +3268,7 @@
 				)
 			)
 		)
-		(property "manf#" "CR0402-JW-103GLF"
+		(property "manf#" "RC0402FR-0710KL"
 			(at 95.25 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -3237,7 +3279,18 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C2076494"
+		(property "LCSC Part #" "C60490"
+			(at 95.25 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" ""
 			(at 95.25 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -3329,7 +3382,7 @@
 				)
 			)
 		)
-		(property "manf#" "CR0402-JW-103GLF"
+		(property "manf#" "RC0402FR-0710KL"
 			(at 85.09 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -3340,7 +3393,18 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C2076494"
+		(property "LCSC Part #" "C60490"
+			(at 85.09 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" ""
 			(at 85.09 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -3454,6 +3518,17 @@
 				)
 			)
 		)
+		(property "mouser#" ""
+			(at 73.66 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "764e0503-8f80-4ec3-adc4-33d0fb3e67ce")
 		)
@@ -3545,6 +3620,17 @@
 			)
 		)
 		(property "LCSC Part #" "C20619272"
+			(at 214.63 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" ""
 			(at 214.63 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -3672,6 +3758,17 @@
 			)
 		)
 		(property "LCSC Part #" "C163806"
+			(at 133.35 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" ""
 			(at 133.35 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -3854,6 +3951,17 @@
 			)
 		)
 		(property "LCSC Part #" "C90053"
+			(at 44.45 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" ""
 			(at 44.45 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -4204,6 +4312,17 @@
 				)
 			)
 		)
+		(property "mouser#" ""
+			(at 118.11 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "c1a42d0c-ffbd-43e5-a11b-3e23df64193f")
 		)
@@ -4306,6 +4425,17 @@
 			)
 		)
 		(property "LCSC Part #" "C2863873"
+			(at 156.21 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" ""
 			(at 156.21 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -4430,7 +4560,7 @@
 				)
 			)
 		)
-		(property "manf#" "CR0402-JW-103GLF"
+		(property "manf#" "RC0402FR-0710KL"
 			(at 143.51 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -4441,7 +4571,18 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C2076494"
+		(property "LCSC Part #" "C60490"
+			(at 143.51 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" ""
 			(at 143.51 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -4533,7 +4674,7 @@
 				)
 			)
 		)
-		(property "manf#" "CR0402-JW-103GLF"
+		(property "manf#" "RC0402FR-0710KL"
 			(at 143.51 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -4544,7 +4685,18 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C2076494"
+		(property "LCSC Part #" "C60490"
+			(at 143.51 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" ""
 			(at 143.51 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -4636,7 +4788,7 @@
 				)
 			)
 		)
-		(property "manf#" "CR0402-JW-103GLF"
+		(property "manf#" "RC0402FR-0710KL"
 			(at 105.41 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -4647,7 +4799,18 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C2076494"
+		(property "LCSC Part #" "C60490"
+			(at 105.41 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" ""
 			(at 105.41 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -4828,6 +4991,17 @@
 			)
 		)
 		(property "LCSC Part #" "C100072"
+			(at 104.14 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" ""
 			(at 104.14 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -5089,6 +5263,17 @@
 			)
 		)
 		(property "LCSC Part #" "C100072"
+			(at 58.42 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" ""
 			(at 58.42 87.63 0)
 			(hide yes)
 			(show_name no)

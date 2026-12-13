@@ -1385,7 +1385,7 @@
 				)
 			)
 		)
-		(property "manf#" "CR0402-JW-103GLF"
+		(property "manf#" "RC0402FR-0710KL"
 			(at 170.18 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -1396,7 +1396,18 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C2076494"
+		(property "LCSC Part #" "C60490"
+			(at 170.18 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" ""
 			(at 170.18 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -1488,7 +1499,7 @@
 				)
 			)
 		)
-		(property "manf#" "CR0402-JW-103GLF"
+		(property "manf#" "RC0402FR-0710KL"
 			(at 160.02 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -1499,7 +1510,18 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C2076494"
+		(property "LCSC Part #" "C60490"
+			(at 160.02 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" ""
 			(at 160.02 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -1591,7 +1613,7 @@
 				)
 			)
 		)
-		(property "manf#" "CR0402-JW-103GLF"
+		(property "manf#" "RC0402FR-0710KL"
 			(at 149.86 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -1602,7 +1624,18 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C2076494"
+		(property "LCSC Part #" "C60490"
+			(at 149.86 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" ""
 			(at 149.86 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -1707,6 +1740,17 @@
 			)
 		)
 		(property "LCSC Part #" "C385031"
+			(at 175.26 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" ""
 			(at 175.26 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -2059,6 +2103,17 @@
 				)
 			)
 		)
+		(property "mouser#" ""
+			(at 184.15 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "8"
 			(uuid "ce9c46cd-0e4d-4d8a-98e2-f36b92e5f3d3")
 		)
@@ -2161,7 +2216,7 @@
 				)
 			)
 		)
-		(property "manf#" "CR0402-JW-103GLF"
+		(property "manf#" "RC0402FR-0710KL"
 			(at 163.83 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -2172,7 +2227,18 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C2076494"
+		(property "LCSC Part #" "C60490"
+			(at 163.83 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" ""
 			(at 163.83 72.39 0)
 			(hide yes)
 			(show_name no)

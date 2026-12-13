@@ -399,162 +399,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:C_Small"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0.254)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "C"
-				(at 0.254 1.778 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "C_Small"
-				(at 0.254 -2.032 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Unpolarized capacitor, small symbol"
-				(at 0 -10.16 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "capacitor cap"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "C_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "C_Small_0_1"
-				(polyline
-					(pts
-						(xy -1.524 0.508) (xy 1.524 0.508)
-					)
-					(stroke
-						(width 0.3048)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.524 -0.508) (xy 1.524 -0.508)
-					)
-					(stroke
-						(width 0.3048)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "C_Small_1_1"
-				(pin passive line
-					(at 0 2.54 270)
-					(length 2.032)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -2.54 90)
-					(length 2.032)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:R_Small_US"
 			(pin_numbers
 				(hide yes)
@@ -3661,14 +3505,14 @@
 			(embedded_fonts no)
 		)
 	)
-	(text_box "Not clear whether module has integrated VBUS decoupling, so add this footprint just in case"
+	(text_box "Rev 1 observed high current consumption at startup until BUCKEN and IOVDD_CTRL were configured as outputs. Add pull-downs to attempt to prevent this."
 		(exclude_from_sim no)
-		(at 262.89 109.22 0)
-		(size 20.32 13.97)
+		(at 122.555 162.56 0)
+		(size 27.305 16.2161)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
-			(type default)
+			(type solid)
 		)
 		(fill
 			(type none)
@@ -3679,19 +3523,33 @@
 			)
 			(justify left top)
 		)
-		(uuid "ababca74-8b7c-443b-b561-76986584270a")
+		(uuid "cfdf0a15-b051-4243-a025-e293ec192d6e")
+	)
+	(text_box "P0.11/SWO is the dedicated SPI CS line, as well as SWO. The Zephyr SPI driver uses any GPIO for CS, so we can normally dedicate this pin to SWO, but there might be a case where we want to use the dedicated CS line for the SD card."
+		(exclude_from_sim no)
+		(at 245.11 70.485 0)
+		(size 34.29 18.2607)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "fc24de14-5eed-43c1-a096-0f3166a02b57")
 	)
 	(junction
 		(at 60.96 62.23)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4003ef7f-0be8-48e4-801d-7761dd0d1d5f")
-	)
-	(junction
-		(at 257.81 105.41)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4f27a024-b28e-4f75-a4a6-aac2cd201bfd")
 	)
 	(junction
 		(at 50.8 58.42)
@@ -3742,10 +3600,6 @@
 	(no_connect
 		(at 163.83 104.14)
 		(uuid "063053db-8620-418b-89ec-33f0354bf275")
-	)
-	(no_connect
-		(at 140.97 104.14)
-		(uuid "436e437d-dbb8-4627-81a3-9e3581a258db")
 	)
 	(no_connect
 		(at 161.29 104.14)
@@ -4064,7 +3918,7 @@
 	)
 	(wire
 		(pts
-			(xy 257.81 105.41) (xy 262.89 105.41)
+			(xy 196.85 105.41) (xy 252.73 105.41)
 		)
 		(stroke
 			(width 0)
@@ -4151,16 +4005,6 @@
 			(type default)
 		)
 		(uuid "2e47a030-be9d-424f-8efc-f101683dfc9a")
-	)
-	(wire
-		(pts
-			(xy 257.81 111.76) (xy 257.81 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3013af53-bc3c-4647-920a-3d5b66fdf191")
 	)
 	(wire
 		(pts
@@ -4314,16 +4158,6 @@
 	)
 	(wire
 		(pts
-			(xy 257.81 105.41) (xy 257.81 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4a55e0f3-809d-4206-917d-1f0520002ffa")
-	)
-	(wire
-		(pts
 			(xy 223.52 77.47) (xy 223.52 133.35)
 		)
 		(stroke
@@ -4381,16 +4215,6 @@
 			(type default)
 		)
 		(uuid "53e744e6-3b95-4d4f-9f73-5501c840cc8e")
-	)
-	(wire
-		(pts
-			(xy 196.85 105.41) (xy 257.81 105.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "56a727b1-c793-4d7e-ac50-7a50a68c7e63")
 	)
 	(wire
 		(pts
@@ -4511,6 +4335,16 @@
 			(type default)
 		)
 		(uuid "72a56338-add4-4249-b9c1-32396812907a")
+	)
+	(wire
+		(pts
+			(xy 68.58 81.28) (xy 74.93 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "73b591f7-c674-428c-8685-fbc89df2e9a3")
 	)
 	(wire
 		(pts
@@ -5427,6 +5261,17 @@
 		)
 		(uuid "3ba898f1-e364-4cdf-8a07-4c1ba3f1f7f8")
 	)
+	(hierarchical_label "VBUS_FAULT"
+		(shape input)
+		(at 68.58 81.28 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3e7a98a3-bfe0-46cf-b855-90b280bab87f")
+	)
 	(hierarchical_label "VDDD_VSEL"
 		(shape input)
 		(at 180.34 153.67 0)
@@ -5514,110 +5359,6 @@
 			(justify right)
 		)
 		(uuid "fed3e082-3543-4d7a-97ac-92357b7d5dab")
-	)
-	(symbol
-		(lib_id "Device:C_Small")
-		(at 257.81 109.22 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "221cdee3-2f6c-4fa7-9afe-60f862d63823")
-		(property "Reference" "C29"
-			(at 254 108.204 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10µF"
-			(at 254 110.4899 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "zeus-le:C_0402_1005Metric_Silkscreen_Clearance"
-			(at 257.81 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 257.81 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Capacitor, decoupling, 10V, X5R"
-			(at 257.81 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "manf#" "CL05A106MP6NUN8"
-			(at 257.81 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part #" "C3902158"
-			(at 257.81 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "e5718ddf-4e27-439b-9d2f-4db2f26a3168")
-		)
-		(pin "1"
-			(uuid "1f072af8-7080-4868-b522-3e40f40ec29f")
-		)
-		(instances
-			(project "zeus-le-rev-2"
-				(path "/45d4abf7-8cf8-470c-bd26-f127279c8d1b/f708f289-4e33-4862-a301-b54fefd2b8cc"
-					(reference "C29")
-					(unit 1)
-				)
-			)
-		)
 	)
 	(symbol
 		(lib_id "power:VCC")
@@ -5785,7 +5526,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "3a55ae5e-44ab-407d-ae58-960f42b5c161")
 		(property "Reference" "#PWR062"
 			(at 144.78 135.89 0)
@@ -5799,7 +5539,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 147.32 130.8099 0)
+			(at 142.748 133.604 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5935,85 +5675,6 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 257.81 113.03 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "43f65eb0-0fb8-4830-82ae-c74c60ffcd3a")
-		(property "Reference" "#PWR069"
-			(at 257.81 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 255.27 114.2999 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 257.81 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 257.81 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 257.81 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bef10ace-5f21-4b68-8216-f4f5f70ec256")
-		)
-		(instances
-			(project "zeus-le-rev-2"
-				(path "/45d4abf7-8cf8-470c-bd26-f127279c8d1b/f708f289-4e33-4862-a301-b54fefd2b8cc"
-					(reference "#PWR069")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
 		(at 153.67 104.14 0)
 		(unit 1)
 		(body_style 1)
@@ -6022,7 +5683,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "49ace261-fcb0-4ec7-b2b0-19c39a3a1c62")
 		(property "Reference" "#PWR063"
 			(at 153.67 110.49 0)
@@ -6036,7 +5696,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 156.21 105.4099 0)
+			(at 151.638 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6093,7 +5753,7 @@
 	)
 	(symbol
 		(lib_id "power:VCC")
-		(at 262.89 105.41 270)
+		(at 252.73 105.41 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6103,7 +5763,7 @@
 		(dnp no)
 		(uuid "49d8ee8e-1a72-451f-97b9-6ab40ea2a8d6")
 		(property "Reference" "#PWR070"
-			(at 259.08 105.41 0)
+			(at 248.92 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6113,8 +5773,8 @@
 				)
 			)
 		)
-		(property "Value" "VBUS_DET"
-			(at 266.7 105.4099 90)
+		(property "Value" "VBUS"
+			(at 256.54 105.4099 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6125,7 +5785,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 262.89 105.41 0)
+			(at 252.73 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6136,7 +5796,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 262.89 105.41 0)
+			(at 252.73 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6147,7 +5807,7 @@
 			)
 		)
 		(property "Description" "5V USB Power, max 30mA"
-			(at 262.89 105.41 0)
+			(at 252.73 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6281,7 +5941,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Jumper:SolderJumper-3_P2.0mm_Open_TrianglePad1.0x1.5mm"
+		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm"
 			(at 233.68 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -6325,6 +5985,17 @@
 				)
 			)
 		)
+		(property "mouser#" ""
+			(at 233.68 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "a6a125e0-6491-47d8-8f30-35ffb8e31544")
 		)
@@ -6353,7 +6024,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "575164d0-2e58-48f7-9c1e-70d8da579502")
 		(property "Reference" "#PWR059"
 			(at 118.11 110.49 0)
@@ -6367,7 +6037,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 120.65 105.4099 0)
+			(at 116.078 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6668,6 +6338,17 @@
 				)
 			)
 		)
+		(property "mouser#" ""
+			(at 130.81 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "75683715-96da-4ced-95eb-1c6f5f1992e2")
 		)
@@ -6762,6 +6443,17 @@
 			)
 		)
 		(property "LCSC Part #" "C3920610"
+			(at 60.96 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" ""
 			(at 60.96 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -6955,6 +6647,17 @@
 				)
 			)
 		)
+		(property "mouser#" ""
+			(at 50.8 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9a2a2bd5-7f7b-4c68-a6f0-5cd1ec94e80f")
 		)
@@ -6980,7 +6683,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "b4393aa3-a3e5-421e-ad0f-a48ff00ba2e3")
 		(property "Reference" "#PWR058"
 			(at 100.33 110.49 0)
@@ -6994,7 +6696,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 102.87 105.4099 0)
+			(at 98.298 108.204 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7136,6 +6838,17 @@
 				)
 			)
 		)
+		(property "mouser#" ""
+			(at 252.73 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "5"
 			(uuid "e87c00c7-c5ed-4b1e-a583-26f968c4509c")
 		)
@@ -7185,7 +6898,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "d054f846-710a-488a-865f-622eb1bf77e6")
 		(property "Reference" "#PWR061"
 			(at 135.89 110.49 0)
@@ -7199,7 +6911,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 138.43 105.4099 0)
+			(at 133.858 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7422,6 +7134,17 @@
 				)
 			)
 		)
+		(property "mouser#" ""
+			(at 144.78 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ad037bef-5a10-4ae6-abd2-5838e0256904")
 		)
@@ -7603,6 +7326,17 @@
 			)
 		)
 		(property "LCSC Part #" ""
+			(at 97.79 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" ""
 			(at 97.79 48.26 0)
 			(hide yes)
 			(show_name no)
