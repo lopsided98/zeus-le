@@ -9,7 +9,7 @@ manifest:
   projects:
     - name: zephyr
       remote: lopsided98
-      revision: dfaa0e8a0155056790d3fee7b4fc4a18eb6c4ec9
+      revision: 3d7d97a66fb13312b12e8e6b68a8345ee8dd98b8
       import:
         name-allowlist:
           - babblesim_base
@@ -32,7 +32,7 @@ manifest:
           - tf-psa-crypto
     - name: west-nix
       remote: lopsided98
-      revision: 3f31c82804e217842dc40e21ab8f95a037dfc8f7
+      revision: e87584e4b546a8d1dcb078394963d6acf50b20d0
       import: true
       path: tools/west-nix
   self:

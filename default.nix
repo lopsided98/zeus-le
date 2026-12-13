@@ -99,6 +99,7 @@ in stdenv.mkDerivation {
     python3
     dtc
   ] ++ (with python3Packages; [
+    jsonschema
     packaging
     pyelftools
     pykwalify
@@ -112,7 +113,6 @@ in stdenv.mkDerivation {
     west
     requests # west blobs
     anytree # ram_report
-    jsonschema
   ]) ++ lib.optionals (platform == "simulator") [
     tmux
   ]);
@@ -140,8 +140,6 @@ in stdenv.mkDerivation {
   cmakeFlags = [
     "-DBOARD=${board}/nrf5340/cpuapp"
     "-DAPP_DIR=../firmware/${firmware}/app"
-    # TODO: generate dynamically
-    "-DBUILD_VERSION=v4.5.0-3-gdfaa0e8a0155"
   ];
 
   preConfigure = ''

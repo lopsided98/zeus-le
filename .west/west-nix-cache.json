@@ -1,99 +1,104 @@
 {
   "project_hashes": {
-    "b9c2dc751b3ec3e07827bf7d47a80837f0303ab8ff59a353de303fe451853bf3": {
+    "8bc252a7d7704e7615713cfe7765b57f6ae288346901937a2dd536537ef854ab": {
       "url": "https://github.com/lopsided98/zephyr",
-      "rev": "6bf887504555a4e5860d6d426100d696760fe9f3",
-      "hash": "sha256-RHHhoiJdaN1giaBncGs2/0WFyDDUoZTslN/BMi7iJqk="
+      "rev": "3d7d97a66fb13312b12e8e6b68a8345ee8dd98b8",
+      "hash": "sha256-RmTGNW1G6fXU+YmyuVzYrhr/2G9TeklRcgseP7ZEk0c="
     },
-    "14e617f85fedab68f145e38d41897b569080b669fb700dbfb71a6040104f4251": {
-      "url": "https://github.com/BabbleSim/ext_nRF_hw_models.git",
-      "rev": "3ede17158a9fe85c160e0384c0ad0306e24ee47e",
-      "hash": "sha256-P7Z9V6D1nB4U+MALk3S745UFh5/dbe2vYr33GItpDk4="
-    },
-    "0e80d2ce28454b7453f8e4728675ea7e48b1e09c6e4f72276e9e74dc9da5b0b4": {
+    "31b7b4c601de7c7bff1b54f0bb29cc37f0e6eddc47f60df7abc448bee3015634": {
       "url": "https://github.com/lopsided98/west-nix",
-      "rev": "3f31c82804e217842dc40e21ab8f95a037dfc8f7",
-      "hash": "sha256-l30Ib09LT0+kFhq6DYqIWlLznRP0ZMxgzEzU6L2d1nQ="
+      "rev": "e87584e4b546a8d1dcb078394963d6acf50b20d0",
+      "hash": "sha256-w/otl6OshYbESYc9ujvpAE0DHWsYlHl+r+Qg1ycBSOg="
     },
-    "10596946c28442301168dd7c1a09fa0617477e789903a3eee170e6073293f1f9": {
-      "url": "https://github.com/zephyrproject-rtos/babblesim-manifest",
-      "rev": "9351ae1ad44864a49c351f9704f65f43046abeb0",
-      "hash": "sha256-C+FZWqF7az/UuunTTsmYcCG17jElPHduwbFGwSSy88E="
-    },
-    "76e35c4b8b5f627de2f2d56e5a7fc0c84c1227f70f9a250c10b07fc668ad0182": {
+    "8611d69786b9514bd4c4b7cb677f85324b4e4534e2b84fd0fb21de9f3da9b0d0": {
       "url": "https://github.com/BabbleSim/base",
-      "rev": "4bd907be0b2abec3b31a23fd8ca98db2a07209d2",
-      "hash": "sha256-W16Zb7FIHs+/T20WM/usITwgnht1SUrpLiXdSFp8YIw="
-    },
-    "5c1281f693b595e055c0c40c4e09026772954786a6633651fb8b03b04a86be24": {
-      "url": "https://github.com/BabbleSim/ext_2G4_libPhyComv1",
-      "rev": "93f5eba512c438b0c9ebc1b1a947517c865b3643",
-      "hash": "sha256-2t/EU5T2uRao90nRiipaNf0adX4ittlHuugu8zL4NNc="
-    },
-    "a3f9b5da7a73fe81ed4cd53cf885eb9606e51f3cf2776a5d4fe285d7a8d85f5d": {
-      "url": "https://github.com/BabbleSim/ext_2G4_phy_v1",
-      "rev": "04eeb3c3794444122fbeeb3715f4233b0b50cfbb",
-      "hash": "sha256-cl7dKJXj+funFo072aW0/VwQu4AWmMI8wPQ+njzR+hU="
+      "rev": "68baf150660213d67c29acb14bf9fccecf4612eb",
+      "hash": "sha256-9ScqN08Ub/SFbZXJs8Om+EpL277Z8+qiNm/01GDQUks="
     },
     "078c5ddc1c011d466b42e0c2b23983f37df68d12b287e2fa19e37651468bba99": {
       "url": "https://github.com/BabbleSim/ext_2G4_channel_NtNcable",
       "rev": "20a38c997f507b0aa53817aab3d73a462fff7af1",
       "hash": "sha256-bh65lHKQ68vBT55Y/TOSC7csNDZ6+1ew+K7eR9Blrxk="
     },
-    "377cddacc987cac379f3dcba220ae61066966bf98980895c2156867a93458d9a": {
+    "7721a3626e6d505e90c13c0fa4163d2f3cc1c7623f8887473697aca69d37f02f": {
+      "url": "https://github.com/BabbleSim/ext_2G4_libPhyComv1",
+      "rev": "27eb408f952182a646eac1abb7dc12b7b565655b",
+      "hash": "sha256-Rx0yYJszjy9zjrfKc2rt2rqvAo6MQJHesR5xmmkXRrg="
+    },
+    "8fd1be8a36bb80d52a53be7ac86ab8f048911d63fe2fab9f5971372ef2d39941": {
       "url": "https://github.com/BabbleSim/ext_2G4_modem_magic",
-      "rev": "edfcda2d3937a74be0a59d6cd47e0f50183453da",
-      "hash": "sha256-q/GbN+5JNx3a1h1xttnRU8P3xxcB0wB4F6otnQD1F8I="
+      "rev": "d8281acb634895c8a769489c27146bdfe1a54938",
+      "hash": "sha256-uCz9r8ADQ8lF80XsuKzOBp+u2mV6L+Cr5C1omqr7tAA="
     },
-    "491b8284b09d5934c0e91bcd0ab439b73b6d267c58d4af9c4fd64d548066b990": {
-      "url": "https://github.com/zephyrproject-rtos/cmsis",
-      "rev": "4b96cbb174678dcd3ca86e11e1f24bc5f8726da0",
-      "hash": "sha256-vzCbE69wCMLIjrSz1m8yspgVCto4JSm4Qg5zY/Ozg+k="
+    "7f2435d3f6882cf76e80946c960fe6f197554dbd036f1170b9a55efad2970288": {
+      "url": "https://github.com/BabbleSim/ext_2G4_phy_v1",
+      "rev": "b0e49ae3dd4d6d0f2286fd1392cee1b5206f5bbc",
+      "hash": "sha256-ZNQKNXiZ8jBVJU4rSxU9Z8CXGIH63a4+ChNZrHUpU3s="
     },
-    "a03d56bcd49d43047b41f4a4323af64710e6d806875c267e0b3fb13a3a6a2a37": {
+    "f20f3d48d446fd0eb0b217f59183ec71e427901e052c01c6cb4a3504c2b03b8a": {
+      "url": "https://github.com/zephyrproject-rtos/babblesim-manifest",
+      "rev": "0673623452f0a3cb50b7563c32ac7683304cb6fc",
+      "hash": "sha256-KiPAzOG6rIjpDdNtjM2dGzx07hlKdxKl6Q8lVNfAhE8="
+    },
+    "63d182f7ff5004ab2d87d70fd4e170fcbc1860e383ee2654be7dd88a6618ca8e": {
+      "url": "https://github.com/zephyrproject-rtos/CMSIS_6",
+      "rev": "1c1840af7a7e757d6e2fec3ddb0e5ce0dfcc93c8",
+      "hash": "sha256-IiE4Wzh1aWgPI589n7CaoDM8l25KtrRsGwUF0r74b18="
+    },
+    "d94638ffff5829a143c69becb6e55c52a44c5a5462b284c5a1c9727dafe88839": {
       "url": "https://github.com/zephyrproject-rtos/fatfs",
-      "rev": "427159bf95ea49b7680facffaa29ad506b42709b",
-      "hash": "sha256-5l3hJazG8BoLZ0QxfSFc98uKArIGAFD1P8D6tsKMRt4="
+      "rev": "4f60a12c58c3de4246857ad87c40239ecd93349b",
+      "hash": "sha256-xJ4NabPhqIirDq7f9BJGMgu9RMBoWIwJvCbF4BQQgKA="
     },
-    "81c5c4561258922ae7843be4dc33013f3e798059fc503561a9f85437a20e2ad5": {
+    "82fb1863221350628196c26dfdbf48abd4a8cce7996c076974e3e06ec6ea8406": {
       "url": "https://github.com/zephyrproject-rtos/hal_nordic",
-      "rev": "91654ddc7ce0da523eb4d6be2171208ae2b8fb35",
-      "hash": "sha256-Hko6cr/TYBDTFGjsQJnlYOByz9iVou4wLBBTU8ZKkn4="
+      "rev": "c708b9fe1b7a36090c468374811a6e934b97e54a",
+      "hash": "sha256-/af8IFaB0hFslYDWcfJ509edGlLHgD6M9fPsksicKPs="
     },
-    "4cf50964b1aea876a343e90f9ea1e08c2c5a9a9e561639de71841175afc24087": {
+    "29e19e2b8af1a3620e08036e3bfd2eb1f18705828c146335219ff0fa94b97b0c": {
       "url": "https://github.com/zephyrproject-rtos/hostap",
-      "rev": "77a4cad575c91f1b234c8d15630f87999881cde2",
-      "hash": "sha256-3FtVhhMssM9n3moUSbvHYBTOTptaR5/kkVMgkhhxpo8="
+      "rev": "33921a8a77c56bddfe196a11935009cededc3bb3",
+      "hash": "sha256-kjSqLKD1iySmcLqwz+iisLE0Q8KJCLefuRStT5mJOVo="
     },
-    "9da9c055a3f59a82263f26decd8512bb2cd532ca7ef1dacfd259e6bfb332f4a7": {
+    "f22c9415a21a03ff23e38659fcdebdf051a8872b698194c7af1d029eb341ccd3": {
       "url": "https://github.com/zephyrproject-rtos/libmetal",
-      "rev": "a6851ba6dba8c9e87d00c42f171a822f7a29639b",
-      "hash": "sha256-TvJ8XiIa05lAUDfaGObkEuOjOUn3EzHPDxEVCoeiRBA="
+      "rev": "77237e9748212796a8f93a33689ce935fb9c81c2",
+      "hash": "sha256-gElFOVckGshu+EFIwtA1qHQE3Wzy8ZkG2QVuU9Qs2Qo="
     },
-    "f8a9922e867f5336133cf46e96009bcae531a7f7a99a5ad3c2ab9736451bc312": {
+    "01b3cedb496ee75e40f28ab98ebd82e098a47b29ccf80e2c8b547e6829d2813c": {
       "url": "https://github.com/zephyrproject-rtos/mbedtls",
-      "rev": "2f24831ee13d399ce019c4632b0bcd440a713f7c",
-      "hash": "sha256-IgQFVvsXcAbxvVcrv3U/eEt4fCo+ramzYswI97BAExE="
+      "rev": "c43f34b93797e81fd0257c30004dcd0ae332ae51",
+      "hash": "sha256-jUvtMDot7/Y8geDqNkoNRcaveWLPV8dGslwlCfAOqNk="
     },
-    "7d25c84001159cd93234e895fe909e1bde478dd904964f2e32f5a301abefb351": {
+    "0bf12c95bcbf4cd3c84f0527306f9622caf3aa6a953da030e2e0f49aa9484487": {
       "url": "https://github.com/zephyrproject-rtos/net-tools",
-      "rev": "7c7a856814d7f27509c8511fef14cec21f7d0c30",
-      "hash": "sha256-T1hnDzDRAGQavm6NNzIFokWsouFJ3rkoAmcZRbvhqQc="
+      "rev": "96ecb88c982812d48564d319cf7d9a0709c85c70",
+      "hash": "sha256-8/uWADMo5K1YQCYC3RF6yuAi7OUcKpBm3v4tE+fGXUc="
     },
-    "2957f9be7cbdba6581f74b715d6c0861b8349f76504b1816cb11a2a558bc0cf9": {
+    "8e8a38207eb91d9fe5d2def12c172fcfebdb43df2f5f3f757728dd36b93da85b": {
+      "url": "https://github.com/zephyrproject-rtos/nrf_hw_models",
+      "rev": "50187f3879ffaafc171d364490bead27557f5192",
+      "hash": "sha256-CXeEjWyy9BG6B9872kP1ovtfBnMTuRvjNuA+D9f/fOY="
+    },
+    "0dc34dae1bc07f72f5562086e83c511b4161c4ddd55f96a06591a3fe9544b87c": {
+      "url": "https://github.com/zephyrproject-rtos/nrf_wifi",
+      "rev": "fc0872109ec4c006d32843a202b129db33cf16b9",
+      "hash": "sha256-V1ojJV1SP8XnmUuGVbkWjdyiVdTsUbi2HpeCO8Okq9s="
+    },
+    "3b737dbe913fd555d8802bbe221ad82454c659ef047928d9820e2ea4a6e15d99": {
       "url": "https://github.com/zephyrproject-rtos/open-amp",
-      "rev": "76d2168bcdfcd23a9a7dce8c21f2083b90a1e60a",
-      "hash": "sha256-1TenetSRhMPbmM0JKy0TAbBBBsaNTuDF/H3hj7Z3qZM="
+      "rev": "01032a8a7bdfdd541686f5dfa3671e602b9fcbff",
+      "hash": "sha256-OjExPkq8upjiEzHsBgUOmCxSu0zUqlXwl7Qr20Y3ODI="
     },
-    "1d2514c450874772085b2551705d1510005dcfaeb019af03af3c3530494ea814": {
+    "6ee6fdab25bf64e19b1e3b403ca2a68d5ae13cea7d49d7f1a808056fc1639ef8": {
       "url": "https://github.com/zephyrproject-rtos/picolibc",
-      "rev": "764ef4e401a8f4c6a86ab723533841f072885a5b",
-      "hash": "sha256-5W/+vorhOP/MD19JYzHJfZTkWMM7sKUQqzTDA/7rxZs="
+      "rev": "01254932e8e81085817ed61fd858648584ffe37c",
+      "hash": "sha256-fnqYMlO7u0h8ERUxDarnaEBuQCaZOeSPeG1rcCxLy3o="
     },
-    "2260d89918d88be4914b303e2034765cc741742cf5c276e4007f82730a6f90a3": {
-      "url": "https://github.com/zephyrproject-rtos/tinycrypt",
-      "rev": "1012a3ebee18c15ede5efc8332ee2fc37817670f",
-      "hash": "sha256-JQmkN+ircGU5Ald1+Q4lysuxhZLg2mJpNQ92+agMoCQ="
+    "13d3a7f101a7329ced32c9a4d1f5f31f88efbaea9cb078313ed450d71bca0fcb": {
+      "url": "https://github.com/zephyrproject-rtos/tf-psa-crypto",
+      "rev": "765af96a20a2b408474dcd950372ba9af4d26b62",
+      "hash": "sha256-/TE5i1wocpwhiKsn1wdtCYhJYusJWrcWiQA7bng0+hs="
     }
   }
 }
