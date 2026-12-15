@@ -48,10 +48,10 @@
     };
   }.${platform};
 in pkgs'.callPackage ({
-  lib, stdenv, linkFarm, makeStaticLibraries, callPackage, buildPackages
-, llvmPackages_latest, cmake, ninja, makedepend, python3, dtc, python3Packages
-, git, bash-completion, nix-prefetch-git, clang-tools, gdb, openocd, tmux, glibc
-, alsa-lib
+  lib, stdenv, linkFarm, makeStaticLibraries, callPackage, pkgsBuildBuild
+, buildPackages, autoreconfHook, llvmPackages_latest, cmake, ninja, makedepend
+, python3, dtc, python3Packages, git, bash-completion, nix-prefetch-git
+, clang-tools, gdb, tmux, glibc, alsa-lib
 }: let
   # Zephyr host toolchain only looks for unprefixed tools
   unprefixed-cc = linkFarm "host-cc" (builtins.map (name: {
@@ -76,6 +76,17 @@ in pkgs'.callPackage ({
       NIX_CFLAGS_COMPILE = (env.NIX_CFLAGS_COMPILE or "") + " -fno-pie";
     };
   });
+
+  # Need unreleased version for nRF53 support
+  openocd-unstable = pkgsBuildBuild.openocd.overrideAttrs (old: {
+    version = "0.12.0-unstable";
+    src = pkgs.fetchgit {
+      url = "https://git.code.sf.net/p/openocd/code";
+      rev = "d44415841895cfecd2fc7015b1e8e47021cd9d1b";
+      hash = "sha256-zRXxsgLoRYfo3i9jAzAq4f8ikeCmntdytgAZQSxTYqQ=";
+    };
+    nativeBuildInputs = old.nativeBuildInputs ++ [ autoreconfHook ];
+  });
 in stdenv.mkDerivation {
   pname = "zeus-le";
   version = "0.1.0";
@@ -87,8 +98,7 @@ in stdenv.mkDerivation {
   depsBuildBuild = lib.optionals dev [
     llvmPackages_latest.clang-tools
   ] ++ lib.optionals (platform == "arm") [
-    # Splicing is buggy and tries to eval for target platform
-    openocd
+    openocd-unstable
   ];
 
   nativeBuildInputs = [
