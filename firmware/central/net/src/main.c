@@ -17,7 +17,7 @@
 #include <bluetooth/controller/ll_sw/pdu.h>
 // clang-format on
 
-LOG_MODULE_REGISTER(central_net);
+LOG_MODULE_REGISTER(main);
 
 #define PACKET_TIMER_EGU_IDX 0
 #define PACKET_TIMER_IDX 2

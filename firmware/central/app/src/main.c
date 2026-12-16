@@ -15,7 +15,7 @@
 #include "zeus/usb.h"
 #include "zeus/wifi.h"
 
-LOG_MODULE_REGISTER(central, LOG_LEVEL_DBG);
+LOG_MODULE_REGISTER(main, LOG_LEVEL_DBG);
 
 static K_MUTEX_DEFINE(central_mutex);
 

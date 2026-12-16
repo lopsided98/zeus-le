@@ -15,7 +15,7 @@
 #include "zeus/usb.h"
 #include "zeus/wifi.h"
 
-LOG_MODULE_REGISTER(audio_app);
+LOG_MODULE_REGISTER(main);
 
 WIFI_POWER_OFF_REGISTER();
 

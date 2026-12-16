@@ -7,7 +7,7 @@
 #include "hci_ipc.h"
 #include "zeus/sync.h"
 
-LOG_MODULE_REGISTER(audio_net);
+LOG_MODULE_REGISTER(main);
 
 static int packet_timer_init(void) {
     // Subscribe to radio end event through existing DPPI channel configured by
