@@ -31,9 +31,9 @@ runCommand "west-workspace"
       ${
         lib.escapeShellArg (fetchgit {
           url = "https://github.com/lopsided98/west-nix";
-          rev = "e87584e4b546a8d1dcb078394963d6acf50b20d0";
+          rev = "79c883432d58b8f5487635a2a9bdf0d72ef82223";
           branchName = "manifest-rev";
-          hash = "sha256-w/otl6OshYbESYc9ujvpAE0DHWsYlHl+r+Qg1ycBSOg=";
+          hash = "sha256-4dYdDBYB/Y0zTlDEnTEtgvWx7YLj9c4NRUnOFEPVjJE=";
         })
       } \
       "$out"/'tools/west-nix'

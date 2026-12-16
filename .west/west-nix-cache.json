@@ -5,10 +5,10 @@
       "rev": "3d7d97a66fb13312b12e8e6b68a8345ee8dd98b8",
       "hash": "sha256-RmTGNW1G6fXU+YmyuVzYrhr/2G9TeklRcgseP7ZEk0c="
     },
-    "31b7b4c601de7c7bff1b54f0bb29cc37f0e6eddc47f60df7abc448bee3015634": {
+    "a3acabd4b4db883c70b431bed37992daa304f60f802f9b717fc189986b0b9fd0": {
       "url": "https://github.com/lopsided98/west-nix",
-      "rev": "e87584e4b546a8d1dcb078394963d6acf50b20d0",
-      "hash": "sha256-w/otl6OshYbESYc9ujvpAE0DHWsYlHl+r+Qg1ycBSOg="
+      "rev": "79c883432d58b8f5487635a2a9bdf0d72ef82223",
+      "hash": "sha256-4dYdDBYB/Y0zTlDEnTEtgvWx7YLj9c4NRUnOFEPVjJE="
     },
     "8611d69786b9514bd4c4b7cb677f85324b4e4534e2b84fd0fb21de9f3da9b0d0": {
       "url": "https://github.com/BabbleSim/base",
