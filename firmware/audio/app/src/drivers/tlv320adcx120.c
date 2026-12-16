@@ -858,12 +858,12 @@ static const struct input_codec_api codec_driver_api = {
 		.bus = I2C_DT_SPEC_INST_GET(inst),                                                 \
 		.avdd_supply = COND_CODE_1(                                                        \
 			DT_INST_NODE_HAS_PROP(inst, avdd_supply),                                  \
-			(DEVICE_DT_GET(DT_PHANDLE(DT_DRV_INST(inst), avdd_supply))), (NULL)),      \
-		.int_gpio = GPIO_DT_SPEC_INST_GET_OR(inst, int_gpios, {0}),                        \
-		.internal_areg = DT_INST_PROP(inst, internal_areg),                                \
-		.num_channels = ARRAY_SIZE(codec_channel_configs_##inst),                          \
-		.channels = codec_channel_configs_##inst,                                          \
-	};                                                                                         \
+			(DEVICE_DT_GET(DT_PHANDLE(DT_DRV_INST(inst), avdd_supply))), (NULL)),        \
+			 .int_gpio = GPIO_DT_SPEC_INST_GET_OR(inst, int_gpios, {0}),               \
+			 .internal_areg = DT_INST_PROP(inst, internal_areg),                       \
+			 .num_channels = ARRAY_SIZE(codec_channel_configs_##inst),                 \
+			 .channels = codec_channel_configs_##inst,                                 \
+		};                                                                                 \
 	static struct codec_driver_data codec_device_data_##inst;                                  \
 	PM_DEVICE_DT_INST_DEFINE(inst, codec_pm_action);                                           \
 	DEVICE_DT_INST_DEFINE(inst, codec_initialize, PM_DEVICE_DT_INST_GET(inst),                 \
