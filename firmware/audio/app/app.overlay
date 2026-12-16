@@ -1,7 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "../common/audio.dtsi"
-
 / {
 	sdmmc-cached {
 		compatible = "zephyr,disk-cache";
