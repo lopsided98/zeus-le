@@ -1,9 +1,9 @@
 {
   "project_hashes": {
-    "8bc252a7d7704e7615713cfe7765b57f6ae288346901937a2dd536537ef854ab": {
+    "5502e5a64575bbf12223c64423d0bb08e144bb6a5bc7f5c65f7f7f47bd2cad92": {
       "url": "https://github.com/lopsided98/zephyr",
-      "rev": "3d7d97a66fb13312b12e8e6b68a8345ee8dd98b8",
-      "hash": "sha256-RmTGNW1G6fXU+YmyuVzYrhr/2G9TeklRcgseP7ZEk0c="
+      "rev": "3332a013301175251573bc02a4ad6425b60f09d0",
+      "hash": "sha256-7w/Fv1y4QNX3t+dwZ3S9ubvNZByOFUt0ZgOts9eA+3I="
     },
     "a3acabd4b4db883c70b431bed37992daa304f60f802f9b717fc189986b0b9fd0": {
       "url": "https://github.com/lopsided98/west-nix",

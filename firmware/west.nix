@@ -20,9 +20,9 @@ runCommand "west-workspace"
       ${
         lib.escapeShellArg (fetchgit {
           url = "https://github.com/lopsided98/zephyr";
-          rev = "3d7d97a66fb13312b12e8e6b68a8345ee8dd98b8";
+          rev = "3332a013301175251573bc02a4ad6425b60f09d0";
           branchName = "manifest-rev";
-          hash = "sha256-RmTGNW1G6fXU+YmyuVzYrhr/2G9TeklRcgseP7ZEk0c=";
+          hash = "sha256-7w/Fv1y4QNX3t+dwZ3S9ubvNZByOFUt0ZgOts9eA+3I=";
         })
       } \
       "$out"/'zephyr'
@@ -293,6 +293,6 @@ runCommand "west-workspace"
     cat << EOF > "$out/.zephyr-env"
     export ZEPHYR_BASE=${lib.escapeShellArg "${placeholder "out"}/zephyr"}
     export ZEPHYR_MODULES=${lib.escapeShellArg "${placeholder "out"}/firmware;${placeholder "out"}/modules/hal/cmsis_6;${placeholder "out"}/modules/fs/fatfs;${placeholder "out"}/modules/hal/nordic;${placeholder "out"}/modules/lib/hostap;${placeholder "out"}/modules/hal/libmetal;${placeholder "out"}/modules/crypto/mbedtls;${placeholder "out"}/modules/bsim_hw_models/nrf_hw_models;${placeholder "out"}/modules/lib/nrf_wifi;${placeholder "out"}/modules/lib/open-amp;${placeholder "out"}/modules/lib/picolibc;${placeholder "out"}/modules/crypto/tf-psa-crypto"}
-    export ZEPHYR_BUILD_VERSION=${lib.escapeShellArg "v4.5.0-4-g3d7d97a66fb1"}
+    export ZEPHYR_BUILD_VERSION=${lib.escapeShellArg "v4.5.0-5-g3332a0133011"}
     EOF
   ''

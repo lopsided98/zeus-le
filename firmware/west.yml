@@ -9,7 +9,7 @@ manifest:
   projects:
     - name: zephyr
       remote: lopsided98
-      revision: 3d7d97a66fb13312b12e8e6b68a8345ee8dd98b8
+      revision: 3332a013301175251573bc02a4ad6425b60f09d0
       import:
         name-allowlist:
           - babblesim_base
