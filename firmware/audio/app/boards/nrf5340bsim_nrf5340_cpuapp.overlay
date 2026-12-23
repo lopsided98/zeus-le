@@ -122,7 +122,7 @@
 	sdmmc {
 		compatible = "zephyr,flash-disk";
 		partition = <&sdmmc_partition>;
-		disk-name = "SD_raw";
+		disk-name = "SD";
 		cache-size = <512>;
 	};
 
