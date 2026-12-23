@@ -16,8 +16,6 @@
 #include <zephyr/devicetree.h>
 #include <zephyr/drivers/i2c.h>
 #include <zephyr/drivers/led.h>
-#include <zephyr/kernel.h>
-#include <zephyr/pm/device.h>
 #include <zephyr/sys/util.h>
 #include <zeus/drivers/led/lp58xx.h>
 
@@ -555,22 +553,6 @@ static int lp58xx_init(const struct device *dev)
 	return lp58xx_update_config(dev);
 }
 
-#ifdef CONFIG_PM_DEVICE
-static int lp58xx_pm_action(const struct device *dev, enum pm_device_action action)
-{
-	switch (action) {
-	case PM_DEVICE_ACTION_SUSPEND:
-		return lp58xx_enable(dev, false);
-	case PM_DEVICE_ACTION_RESUME:
-		return lp58xx_enable(dev, true);
-	default:
-		return -ENOTSUP;
-	}
-
-	return 0;
-}
-#endif /* CONFIG_PM_DEVICE */
-
 static const struct led_driver_api lp58xx_led_api = {
 	.on = lp58xx_on,
 	.off = lp58xx_off,
@@ -780,10 +762,8 @@ int lp58xx_continue(const struct device *dev)
 		.write_buf = lp58xx_write_buf_##n,                                                 \
 	};                                                                                         \
                                                                                                    \
-	PM_DEVICE_DT_INST_DEFINE(n, lp58xx_pm_action);                                             \
-                                                                                                   \
-	DEVICE_DT_INST_DEFINE(n, lp58xx_init, PM_DEVICE_DT_INST_GET(n), NULL, &lp58xx_config_##n,  \
-			      POST_KERNEL, CONFIG_LED_INIT_PRIORITY, &lp58xx_led_api);
+	DEVICE_DT_INST_DEFINE(n, lp58xx_init, NULL, NULL, &lp58xx_config_##n, POST_KERNEL,         \
+			      CONFIG_LED_INIT_PRIORITY, &lp58xx_led_api);
 
 #undef DT_DRV_COMPAT
 #define DT_DRV_COMPAT ti_lp5810
