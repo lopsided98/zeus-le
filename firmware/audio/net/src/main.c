@@ -27,12 +27,5 @@ int main(void) {
         return err;
     }
 
-    err = hci_ipc_init();
-    if (err) {
-        return err;
-    }
-
-    LOG_INF("Booted");
-
-    return 0;
+    return hci_ipc_run();
 }

@@ -32,8 +32,6 @@ BUILD_ASSERT(!IS_ENABLED(CONFIG_BT_CONN) ||
 
 static struct ipc_ept hci_ept;
 
-static K_THREAD_STACK_DEFINE(rx_thread_stack, 512);
-static struct k_thread rx_thread_data;
 static K_FIFO_DEFINE(rx_queue);
 
 static K_THREAD_STACK_DEFINE(tx_thread_stack, CONFIG_BT_HCI_TX_STACK_SIZE);
@@ -386,7 +384,7 @@ static struct ipc_ept_cfg hci_ept_cfg = {
         },
 };
 
-int hci_ipc_init(void) {
+int hci_ipc_run(void) {
     int err;
     const struct device *hci_ipc_instance =
         DEVICE_DT_GET(DT_CHOSEN(zephyr_bt_hci_ipc));
@@ -413,14 +411,6 @@ int hci_ipc_init(void) {
         return err;
     }
 
-    /* Spawn the RX thread and start receiving commands and data from the
-     * controller.
-     */
-    k_thread_create(&rx_thread_data, rx_thread_stack,
-                    K_THREAD_STACK_SIZEOF(rx_thread_stack), rx_thread, NULL,
-                    NULL, NULL, K_PRIO_COOP(10), 0, K_NO_WAIT);
-    k_thread_name_set(&tx_thread_data, "HCI ipc RX");
-
     /* Spawn the TX thread and start feeding commands and data to the
      * controller
      */
@@ -428,6 +418,13 @@ int hci_ipc_init(void) {
                     K_THREAD_STACK_SIZEOF(tx_thread_stack), tx_thread, NULL,
                     NULL, NULL, K_PRIO_COOP(10), 0, K_NO_WAIT);
     k_thread_name_set(&tx_thread_data, "HCI ipc TX");
+
+    /* Run RX thread in the main thread and start receiving commands and data
+     * from the controller.
+     */
+    k_thread_name_set(k_current_get(), "HCI ipc RX");
+    k_thread_priority_set(k_current_get(), K_PRIO_COOP(10));
+    rx_thread(NULL, NULL, NULL);
 
     return 0;
 }

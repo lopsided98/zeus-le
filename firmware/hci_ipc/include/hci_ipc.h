@@ -1,3 +1,3 @@
 #pragma once
 
-int hci_ipc_init(void);
+int hci_ipc_run(void);
