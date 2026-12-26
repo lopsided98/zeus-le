@@ -21,7 +21,13 @@ enum power_event {
     POWER_EVENT_CHARGE = BIT(2),
 };
 
+static void power_shutdown_work_handler(struct k_work *work);
+static void power_update_charge_status_work_handler(struct k_work *work);
+
 static K_EVENT_DEFINE(power_event);
+static K_WORK_DEFINE(power_shutdown_work, power_shutdown_work_handler);
+static K_WORK_DEFINE(power_update_charge_status_work,
+                     power_update_charge_status_work_handler);
 
 static const struct power_config {
     const struct device *mfd;
@@ -29,12 +35,16 @@ static const struct power_config {
     const struct device *charger_regulators;
     const struct gpio_dt_spec button_gpio;
     struct k_event *event;
+    struct k_work *shutdown_work;
+    struct k_work *update_charge_status_work;
 } power_config = {
     .mfd = DEVICE_DT_GET(DT_NODELABEL(charger_mfd)),
     .charger = DEVICE_DT_GET(DT_NODELABEL(charger)),
     .charger_regulators = DEVICE_DT_GET(DT_NODELABEL(charger_regulators)),
     .button_gpio = GPIO_DT_SPEC_GET(DT_NODELABEL(button), gpios),
     .event = &power_event,
+    .shutdown_work = &power_shutdown_work,
+    .update_charge_status_work = &power_update_charge_status_work,
 };
 
 static struct power_data {
@@ -100,23 +110,33 @@ static int power_update_charge_status(void) {
     return 0;
 }
 
-static void power_mr_wake2_handler(const struct device *dev,
-                                   struct gpio_callback *cb,
-                                   gpio_port_pins_t events) {
+static void power_update_charge_status_work_handler(struct k_work *work) {
+    ARGS_UNUSED(work);
+    power_update_charge_status();
+}
+
+static void power_shutdown_work_handler(struct k_work *work) {
+    ARG_UNUSED(work);
+    power_shutdown();
+}
+
+static void power_mr_wake2_callback(const struct device *dev,
+                                    struct gpio_callback *cb,
+                                    gpio_port_pins_t events) {
     const struct power_config *config = &power_config;
 
     if (events & BIT(BQ2515X_EVENT_MRWAKE2_TIMEOUT)) {
         k_event_post(config->event, POWER_EVENT_MR_WAKE2);
         if (k_event_test(config->event, POWER_EVENT_BOOTED)) {
             // Not during initial boot, so this is a shutdown request
-            power_shutdown();
+            k_work_submit(config->shutdown_work);
         }
     }
 
     if (events &
         (BIT(BQ2515X_EVENT_CHARGE_DONE) | BIT(BQ2515X_EVENT_VIN_PGOOD))) {
-        power_update_charge_status();
         k_event_post(config->event, POWER_EVENT_CHARGE);
+        k_work_submit(config->update_charge_status_work);
     }
 }
 
@@ -145,7 +165,7 @@ int power_init(void) {
 
     power_update_charge_status();
 
-    gpio_init_callback(&data->mr_wake2_cb, power_mr_wake2_handler,
+    gpio_init_callback(&data->mr_wake2_cb, power_mr_wake2_callback,
                        BIT(BQ2515X_EVENT_MRWAKE2_TIMEOUT) |
                            BIT(BQ2515X_EVENT_CHARGE_DONE) |
                            BIT(BQ2515X_EVENT_VIN_PGOOD));
