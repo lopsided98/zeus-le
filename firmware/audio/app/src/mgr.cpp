@@ -277,30 +277,6 @@ bt_addr_le_t mgr_get_paired_address(void) {
     return addr;
 }
 
-/*
-int mgr_set_auto_connect(void) {
-    int ret;
-    bt_addr_le_t addr = mgr_get_paired_address();
-
-    if (bt_addr_le_cmp(&addr, BT_ADDR_LE_NONE) == 0) {
-        // No bond, disable auto-connection
-        bt_le_set_auto_conn(&addr, NULL);
-        return 0;
-    }
-
-    char addr_str[BT_ADDR_STR_LEN];
-    bt_addr_le_to_str(&addr, addr_str, sizeof(addr_str));
-    LOG_DBG("auto-connecting to %s", addr_str);
-
-    auto conn_param = BT_LE_CONN_PARAM_DEFAULT[0];
-    ret = bt_le_set_auto_conn(&addr, &conn_param);
-    if (ret) {
-        LOG_WRN("failed to enable auto-connect to %s (err %d)", addr_str, ret);
-    }
-    return ret;
-}
-*/
-
 template <typename T>
 CO_DEFINE(T*, mgr_loan_get_conn<T>, co_loan<T>& loan, struct bt_conn* conn,
           bool cancel) {
@@ -595,12 +571,11 @@ CO_DEFINE(int, mgr_sync, const bt_addr_le_t& addr, bool cancel) {
     CO_BEGIN;
     int ret;
 
-    // ret = mgr_set_auto_connect();
-    // if (ret) goto exit;
-
     ret = CO_AWAIT(mgr_scan_for_sync(addr, sid, cancel));
     if (ret) {
-        LOG_WRN("failed to scan (err %d)", ret);
+        if (ret != -ECANCELED) {
+            LOG_WRN("failed to scan (err %d)", ret);
+        }
         CO_RETURN(ret);
     }
 

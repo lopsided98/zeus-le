@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "audio.h"
 
+#include <errno.h>
 #include <hal/nrf_clock.h>
 #include <hal/nrf_i2s.h>
 #include <helpers/nrfx_gppi.h>
+#include <math.h>
 #include <nrfx_egu.h>
 #include <zephyr/drivers/i2s.h>
 #include <zephyr/kernel.h>
@@ -29,8 +31,49 @@ struct audio_block_time {
     uint32_t ref_time;
 };
 
+/// Peak hold used to prevent modulation of the high/low gain channel mixing
+/// factor as the audio signal repeatedly crosses zero.
+struct peak_hold {
+    /// Current peak value
+    float peak;  // Current peak value
+    /// Remaining samples in hold phase
+    uint32_t hold_counter;
+    /// Number of samples to hold each time a new peak is reached
+    uint32_t hold_samples;
+    /// Expontial decay coefficient used to decay the peak after the hold time
+    /// expires.
+    float release_coeff;
+};
+
+struct audio_float_params {
+    // Scaling for high gain channel to place it on the same scale as the low
+    // gain channel
+    float gain_ratio_inv;
+    /// Amplitude of the high gain channel (after scaling) that starts the
+    /// transition to the low gain channel.
+    float transition_low;
+    /// Inverse
+    float transition_inv_span;
+    float cal_high;
+    float cal_low;
+    float cal_filter_alpha;
+    _Atomic bool cal_enabled;
+    float cal_gain;
+};
+
+#define AUDIO_CHANNEL_HIGH_GAIN AUDIO_CHANNEL_FRONT_LEFT
+#define AUDIO_CHANNEL_LOW_GAIN AUDIO_CHANNEL_FRONT_RIGHT
+
+#define AUDIO_FLOAT_DEFAULT_GAIN_OFFSET_0_5_DB (30 * 2)  // 0.5 dB units
+#define AUDIO_FLOAT_TRANSITION_LOW_DB (-12)
+#define AUDIO_FLOAT_TRANSITION_HIGH_DB (-6)
+#define AUDIO_FLOAT_CAL_LOW_DB (-50)
+#define AUDIO_FLOAT_CAL_HIGH_DB (-6)
+#define AUDIO_FLOAT_CAL_FILTER_TAU (1.0f)
+
+#define AUDIO_SAMPLE_RATE_HZ (48000)
 // TODO: sample rate must currently be divisible by the number of samples
-#define AUDIO_BLOCK_SIZE 14400
+#define AUDIO_BLOCK_SIZE (14400)
 #if IS_ENABLED(CONFIG_I2S_NRFX)
 // Queue size limits the number of buffered blocks, so no point having more than
 // the queue size plus one for the block currently being used by the hardware.
@@ -60,6 +103,7 @@ static K_THREAD_STACK_DEFINE(audio_thread_stack, 2048);
 #define AUDIO_HFCLKAUDIO_FREQ_REG_MAX 42874
 
 static K_MUTEX_DEFINE(audio_mutex);
+static K_MUTEX_DEFINE(audio_float_mutex);
 
 K_MSGQ_DEFINE(audio_block_time_queue, sizeof(struct audio_block_time),
               AUDIO_BLOCK_COUNT, 1);
@@ -75,6 +119,8 @@ static const struct audio_config {
     const struct freq_ctlr freq_ctlr;
 
     struct k_msgq *const block_time_queue;
+
+    struct k_mutex *float_mutex;
 } audio_config = {
     .mutex = &audio_mutex,
     .codec = DEVICE_DT_GET(DT_ALIAS(codec)),
@@ -100,11 +146,15 @@ static const struct audio_config {
             .max_step = 1000,
         },
     .block_time_queue = &audio_block_time_queue,
+
+    .float_mutex = &audio_float_mutex,
 };
 
 static struct audio_data {
     nrfx_egu_t egu;
-    bool init;
+    _Atomic bool init;
+    /// Whether audio has been requested to start
+    bool running;
     struct k_thread thread;
     /// Audio sampling period (Q32.32)
     qu32_32 sample_period;
@@ -121,6 +171,9 @@ static struct audio_data {
     qu32_32 target_theta;
     /// Last controller input
     int16_t hfclkaudio_increment;
+
+    struct audio_float_params float_params;
+    struct peak_hold float_mix_hold;
 } audio_data = {
     .egu = NRFX_EGU_INSTANCE(NRF_EGU_INST_GET(AUDIO_EGU_IDX)),
 };
@@ -186,17 +239,153 @@ static bool audio_sync_update(const struct audio_block_time *block_time,
     return true;
 }
 
-/// Convert a buffer of 32-bit LE integers to packed 24-bit in place by
-/// discarding the least significant byte. Return the new length of the buffer.
-static size_t audio_buffer_32_to_24(uint8_t *buf, size_t len) {
-    __ASSERT(len % 4 == 0, "Buffer size not a multiple of 32-bits");
+/// Compute the first order IIR coefficient (alpha) given a sample rate and time
+/// constant.
+static float iir_coefficient(float sample_rate_hz, float tau_sec) {
+    if (tau_sec <= 0) {
+        return 1.0f;
+    } else {
+        return 1.0f - expf(-1.0f / (sample_rate_hz * tau_sec));
+    }
+}
 
-    int i, j;
-    for (i = 1, j = 0; i < len; i += 4, j += 3) {
-        memmove(buf + j, buf + i, 3);
+/// Initialize the peak hold algorithm
+static void peak_hold_init(struct peak_hold *h,
+                           /// Signal sample rate in Hz
+                           float sample_rate_hz,
+                           /// Time to hold a peak value in seconds
+                           float hold_sec,
+                           /// Release exponential decay time constant
+                           float release_sec) {
+    h->peak = 0.0f;
+    h->hold_counter = 0;
+
+    h->hold_samples = roundf(hold_sec * sample_rate_hz);
+    h->release_coeff = iir_coefficient(sample_rate_hz, release_sec);
+}
+
+static float peak_hold_update(struct peak_hold *h, float value) {
+    if (value >= h->peak) {
+        h->peak = value;
+        h->hold_counter = h->hold_samples;
+    } else if (h->hold_counter > 0) {
+        --h->hold_counter;
+    } else {
+        h->peak += h->release_coeff * (value - h->peak);
     }
 
-    return len / 4 * 3;
+    return h->peak;
+}
+
+/// Convert decibels to a fraction.
+static inline float audio_decibels(float db) { return powf(10, db / 20); }
+
+static void audio_float_init(
+    struct audio_float_params *params,
+    /// Audio sampling rate, used to compute calibration filter parameter
+    float sample_rate_hz,
+    /// Gain on the high gain channel relative to the low gain
+    /// channel e.g. 15.848932f for +24 dB
+    float gain_ratio_db,
+    /// Raw (before scaling) amplitude of the high gain channel that starts the
+    /// transition to the low gain channel, in decibels.
+    float transition_low_db,
+    /// Raw (before scaling) amplitude of the high gain channel that completes
+    /// the transition to the low gain channel, in decibels.
+    float transition_high_db,
+    /// Minimum value of the low gain chain channel to allow using a sample for
+    /// gain calibration, in decibels.
+    float cal_low_db,
+    /// Maximum raw (before scaling) value of the high gain channel to allow
+    /// using the sample for gain calibration, in decibels.
+    float cal_high_db,
+    /// Calibration low pass filter time constant, in seconds.
+    float cal_filter_tau) {
+    float gain_ratio = audio_decibels(gain_ratio_db);
+
+    // The transition thresholds are compared against the high gain channel
+    // after scaling, so scale them down by the gain ratio.
+    float transition_high = audio_decibels(transition_high_db);
+    transition_high /= gain_ratio;
+
+    *params = (struct audio_float_params){
+        // Invert the gain applied to the high channel.
+        .gain_ratio_inv = 1 / gain_ratio,
+
+        .transition_low = audio_decibels(transition_low_db) / gain_ratio,
+
+        .cal_low = audio_decibels(cal_low_db),
+        .cal_high = audio_decibels(cal_high_db),
+        .cal_filter_alpha = iir_coefficient(sample_rate_hz, cal_filter_tau),
+        .cal_enabled = false,
+        .cal_gain = 1.0f,
+    };
+
+    // Precomputed scaling for alpha calculation
+    params->transition_inv_span =
+        1.0f / (transition_high - params->transition_low);
+}
+
+#define AUDIO_INT32_TO_FLOAT_SCALE (1.0f / INT32_MAX)
+
+static void audio_float_process(
+    /// 32-bit signed integer array of samples from both the high and log gain
+    /// channels. The two channels are interleaved with the high gian channel
+    /// first.
+    const int32_t samples[],
+    /// 32-bit float output samples. May point to the same memory as the input
+    /// samples.
+    float samples_out[],
+    /// Number of frames (pairs of samples from each channel)
+    size_t frame_count,
+    /// Conversion parameters
+    struct audio_float_params *params,
+    /// Optional, peak hold to prevent high frequency modulation of channel
+    /// mixing factor (alpha)
+    struct peak_hold *mix_peak_hold) {
+    for (size_t i = 0; i < frame_count; i++) {
+        // High gain ADC value converted to float without gain scaling
+        float sample_high_raw =
+            (float)samples[i * 2] * AUDIO_INT32_TO_FLOAT_SCALE;
+        // Apply nominal gain scaling to high gain ADC. Calibration gain will be
+        // applied below, after it is updated.
+        float sample_high = sample_high_raw * params->gain_ratio_inv;
+        float sample_low =
+            (float)samples[i * 2 + 1] * AUDIO_INT32_TO_FLOAT_SCALE;
+
+        if (sample_high_raw < params->cal_high &&
+            sample_low > params->cal_low) {
+            // New calibration gain, before filtering
+            float cal_gain_new = sample_low / sample_high;
+            // Apply low pass filter to calibration gain
+            params->cal_gain +=
+                params->cal_filter_alpha * (cal_gain_new - params->cal_gain);
+        }
+
+        // Apply updated calibration gain
+        sample_high *= params->cal_gain;
+
+        // Mixing factor between high and low gain channels. 1.0 = low gain
+        // only, 0.0 = high gain only
+        float alpha = (fabsf(sample_high) - params->transition_low) *
+                      params->transition_inv_span;
+        if (alpha > 1.0f) {
+            alpha = 1.0f;
+        } else if (alpha < 0.0f) {
+            alpha = 0.0f;
+        }
+
+        if (mix_peak_hold) {
+            alpha = peak_hold_update(mix_peak_hold, alpha);
+        }
+
+        samples_out[i] = alpha * sample_low + (1.0f - alpha) * sample_high;
+
+        // if (i == frame_count - 1) {
+        //     LOG_INF("alpha: %.3f, cal: %.4f", (double)alpha,
+        //             (double)params->cal_gain);
+        // }
+    }
 }
 
 static void audio_thread_run(void *p1, void *p2, void *p3) {
@@ -231,6 +420,16 @@ static void audio_thread_run(void *p1, void *p2, void *p3) {
             continue;
         }
 
+        const size_t bytes_per_sample = sizeof(uint32_t);
+        uint32_t frame_count = block_size / (bytes_per_sample * 2);
+
+        {
+            K_MUTEX_AUTO_LOCK(config->float_mutex);
+            audio_float_process((int32_t *)block_buf, (float *)block_buf,
+                                frame_count, &data->float_params,
+                                &data->float_mix_hold);
+        }
+
         bool block_start_time_valid = false;
         uint32_t block_start_time;
         if (AUDIO_SYNC_ENABLED) {
@@ -257,11 +456,11 @@ static void audio_thread_run(void *p1, void *p2, void *p3) {
         if (block_start_time_valid) {
             const struct audio_block block = {
                 .buf = block_buf,
-                .len = block_size,
+                .len = bytes_per_sample * frame_count,
                 .start_time = block_start_time,
                 .duration = qu32_32_whole(data->block_duration),
                 // TODO: don't hardcode
-                .bytes_per_frame = 4,
+                .bytes_per_frame = bytes_per_sample * 1,
             };
 
             record_buffer(&block);
@@ -321,9 +520,9 @@ int audio_channel_from_string_prefix(const char *str, size_t str_len,
 
 /// Wrapper around settings_save_one() to save a setting for the specified ADC
 /// channel.
-static int audio_settings_channel_save(audio_channel_t channel,
-                                       const char *setting, void *val,
-                                       size_t len) {
+static int audio_settings_channel_save_one(audio_channel_t channel,
+                                           const char *setting, void *val,
+                                           size_t len) {
     int ret;
 
     const char *channel_str = audio_channel_to_string(channel);
@@ -337,7 +536,52 @@ static int audio_settings_channel_save(audio_channel_t channel,
     return settings_save_one(key, val, len);
 }
 
-/// Callback for settings_load_subtree_direct() to apply audio settings.
+/// Wrapper around settings_save_one() to save a setting in the audio namespace.
+static int audio_settings_float_save_one(const char *setting, void *val,
+                                         size_t len) {
+    char key[32];
+    int ret = snprintf(key, sizeof(key), "audio/float/%s", setting);
+    if (ret < 0) return ret;
+    if (ret >= sizeof(key)) return -EINVAL;
+
+    return settings_save_one(key, val, len);
+}
+
+static int audio_settings_apply_gain_locked(int32_t gain_0_5_db) {
+    const struct audio_config *config = &audio_config;
+    struct audio_data *data = &audio_data;
+
+    // Set gain of high gain channel only. Other channel is fixed at 0 dB
+    // gain.
+    int ret = input_codec_set_property(config->codec,
+                                       INPUT_CODEC_PROPERTY_ANALOG_GAIN,
+                                       AUDIO_CHANNEL_HIGH_GAIN,
+                                       (union input_codec_property_value){
+                                           .gain = gain_0_5_db,
+                                       });
+    if (ret) return ret;
+
+    float gain_db = (float)gain_0_5_db * 0.5f;
+
+    K_MUTEX_AUTO_LOCK(config->float_mutex);
+    audio_float_init(&data->float_params, AUDIO_SAMPLE_RATE_HZ, gain_db,
+                     AUDIO_FLOAT_TRANSITION_LOW_DB,
+                     AUDIO_FLOAT_TRANSITION_HIGH_DB, AUDIO_FLOAT_CAL_LOW_DB,
+                     AUDIO_FLOAT_CAL_HIGH_DB, AUDIO_FLOAT_CAL_FILTER_TAU);
+
+    return 0;
+}
+
+static void audio_settings_apply_float_calibration_gain_locked(float cal_gain) {
+    const struct audio_config *config = &audio_config;
+    struct audio_data *data = &audio_data;
+
+    K_MUTEX_AUTO_LOCK(config->float_mutex);
+    data->float_params.cal_gain = cal_gain;
+}
+
+/// Callback for settings_load_subtree_direct() to apply audio settings. Called
+/// with mutex locked.
 static int audio_settings_load_cb(const char *key, size_t len,
                                   settings_read_cb read_cb, void *cb_arg,
                                   void *param) {
@@ -346,6 +590,9 @@ static int audio_settings_load_cb(const char *key, size_t len,
     const char *next;
 
     if (settings_name_steq(key, "ch", &next)) {
+        // FIXME: support stereo integer recording in addition to float
+        return 0;
+
         if (!next) return 0;
 
         const char *channel_str = next;
@@ -413,6 +660,66 @@ static int audio_settings_load_cb(const char *key, size_t len,
             LOG_WRN("unknown channel setting: %s", key);
             return 0;
         }
+    } else if (settings_name_steq(key, "float", &next)) {
+        if (strcmp(next, "gain") == 0) {
+            int32_t gain;
+            ret = read_cb(cb_arg, &gain, sizeof(gain));
+            if (ret != sizeof(gain)) {
+                LOG_WRN("failed to read setting: %s (read %d)", key, ret);
+                return 0;
+            }
+
+            ret = audio_settings_apply_gain_locked(gain);
+            if (ret) {
+                LOG_WRN("failed to apply gain offset (err %d)", ret);
+                return 0;
+            }
+        } else if (strcmp(next, "cal") == 0) {
+            float cal_gain;
+            ret = read_cb(cb_arg, &cal_gain, sizeof(cal_gain));
+            if (ret != sizeof(cal_gain)) {
+                LOG_WRN("failed to read setting: %s (read %d)", key, ret);
+                return 0;
+            }
+
+            audio_settings_apply_float_calibration_gain_locked(cal_gain);
+        } else if (strcmp(next, "imp") == 0) {
+            uint32_t impedance_ohms;
+            ret = read_cb(cb_arg, &impedance_ohms, sizeof(impedance_ohms));
+            if (ret != sizeof(impedance_ohms)) {
+                LOG_WRN("failed to read setting: %s (read %d)", key, ret);
+                return 0;
+            }
+
+            // Two channels are connected in parallel, so the combined input
+            // impedance is half the configured value.
+            impedance_ohms *= 2;
+
+            ret = input_codec_set_property(config->codec,
+                                           INPUT_CODEC_PROPERTY_IMPEDANCE,
+                                           AUDIO_CHANNEL_HIGH_GAIN,
+                                           (union input_codec_property_value){
+                                               .impedance = impedance_ohms,
+                                           });
+            if (ret) {
+                LOG_WRN("failed to apply high gain impedance (err %d)", ret);
+                return 0;
+            }
+
+            ret = input_codec_set_property(config->codec,
+                                           INPUT_CODEC_PROPERTY_IMPEDANCE,
+                                           AUDIO_CHANNEL_LOW_GAIN,
+                                           (union input_codec_property_value){
+                                               .impedance = impedance_ohms,
+                                           });
+            if (ret) {
+                LOG_WRN("failed to apply low gain impedance (err %d)", ret);
+                return 0;
+            }
+        } else {
+            LOG_WRN("unknown float setting: %s", key);
+            return 0;
+        }
     } else {
         LOG_WRN("unknown audio setting: %s", key);
         return 0;
@@ -448,12 +755,12 @@ int audio_init() {
         .dai_type = AUDIO_DAI_TYPE_I2S,
         .dai_cfg.i2s =
             {
-                .word_size = 16,
+                .word_size = 32,
                 .channels = 2,
                 .format = I2S_FMT_DATA_FORMAT_LEFT_JUSTIFIED,
                 .options =
                     I2S_OPT_BIT_CLK_CONTROLLER | I2S_OPT_FRAME_CLK_CONTROLLER,
-                .frame_clk_freq = 48000,
+                .frame_clk_freq = AUDIO_SAMPLE_RATE_HZ,
                 .mem_slab = config->slab,
                 .block_size = config->slab->info.block_size,
                 .timeout = 1000,
@@ -502,6 +809,12 @@ int audio_init() {
         nrfx_gppi_channels_enable(domain_id, BIT(i2s_dppi));
     }
 
+    peak_hold_init(&data->float_mix_hold, cfg.dai_cfg.i2s.frame_clk_freq, 10e-3,
+                   5e-3);
+
+    // Apply default gain
+    audio_settings_apply_gain_locked(AUDIO_FLOAT_DEFAULT_GAIN_OFFSET_0_5_DB);
+
     ret = settings_load_subtree_direct("audio", audio_settings_load_cb, NULL);
     if (ret) {
         LOG_WRN("failed to load settings (err %d)", ret);
@@ -535,18 +848,61 @@ int audio_init() {
     return 0;
 }
 
+static int audio_update_adc_power_locked(void) {
+    const struct audio_config *config = &audio_config;
+    struct audio_data *data = &audio_data;
+
+    if (data->running || data->float_params.cal_enabled) {
+        return input_codec_start_input(config->codec);
+    } else {
+        return input_codec_stop_input(config->codec);
+    }
+}
+
 int audio_start(void) {
     const struct audio_config *config = &audio_config;
+    struct audio_data *data = &audio_data;
 
     K_MUTEX_AUTO_LOCK(config->mutex);
-    return input_codec_start_input(config->codec);
+    data->running = true;
+    return audio_update_adc_power_locked();
 }
 
 int audio_stop(void) {
     const struct audio_config *config = &audio_config;
+    struct audio_data *data = &audio_data;
 
     K_MUTEX_AUTO_LOCK(config->mutex);
-    return input_codec_stop_input(config->codec);
+    data->running = false;
+    return audio_update_adc_power_locked();
+}
+
+int audio_float_calibration_start(void) {
+    const struct audio_config *config = &audio_config;
+    struct audio_data *data = &audio_data;
+
+    K_MUTEX_AUTO_LOCK(config->mutex);
+    data->float_params.cal_enabled = true;
+    return audio_update_adc_power_locked();
+}
+
+int audio_float_calibration_save(void) {
+    const struct audio_config *config = &audio_config;
+    struct audio_data *data = &audio_data;
+
+    K_MUTEX_AUTO_LOCK(config->mutex);
+
+    float cal_gain;
+    {
+        K_MUTEX_AUTO_LOCK(config->float_mutex);
+        data->float_params.cal_enabled = false;
+        cal_gain = data->float_params.cal_gain;
+    }
+
+    int ret = audio_settings_float_save_one("cal", &cal_gain, sizeof(cal_gain));
+    if (ret) return ret;
+
+    return audio_update_adc_power_locked();
 }
 
 int audio_channel_from_string(const char *str, audio_channel_t *channel) {
@@ -588,10 +944,11 @@ int audio_set_analog_gain(audio_channel_t channel, int32_t gain) {
     ret = input_codec_apply_properties(config->codec);
     if (ret) return ret;
 
-    return audio_settings_channel_save(channel, "a_gain", &gain, sizeof(gain));
+    return audio_settings_channel_save_one(channel, "a_gain", &gain,
+                                           sizeof(gain));
 }
 
-int audio_get_digital_gain(audio_channel_t channel, int32_t *gain) {
+int audio_get_channel_digital_gain(audio_channel_t channel, int32_t *gain) {
     const struct audio_config *config = &audio_config;
     struct audio_data *data = &audio_data;
     union input_codec_property_value prop;
@@ -608,7 +965,7 @@ int audio_get_digital_gain(audio_channel_t channel, int32_t *gain) {
     return 0;
 }
 
-int audio_set_digital_gain(audio_channel_t channel, int32_t gain) {
+int audio_set_channel_digital_gain(audio_channel_t channel, int32_t gain) {
     const struct audio_config *config = &audio_config;
     struct audio_data *data = &audio_data;
     int ret;
@@ -626,10 +983,12 @@ int audio_set_digital_gain(audio_channel_t channel, int32_t gain) {
     ret = input_codec_apply_properties(config->codec);
     if (ret) return ret;
 
-    return audio_settings_channel_save(channel, "d_gain", &gain, sizeof(gain));
+    return audio_settings_channel_save_one(channel, "d_gain", &gain,
+                                           sizeof(gain));
 }
 
-int audio_get_impedance(audio_channel_t channel, uint32_t *impedance_ohms) {
+int audio_get_channel_impedance(audio_channel_t channel,
+                                uint32_t *impedance_ohms) {
     const struct audio_config *config = &audio_config;
     struct audio_data *data = &audio_data;
     union input_codec_property_value prop;
@@ -646,7 +1005,8 @@ int audio_get_impedance(audio_channel_t channel, uint32_t *impedance_ohms) {
     return 0;
 }
 
-int audio_set_impedance(audio_channel_t channel, uint32_t impedance_ohms) {
+int audio_set_channel_impedance(audio_channel_t channel,
+                                uint32_t impedance_ohms) {
     const struct audio_config *config = &audio_config;
     struct audio_data *data = &audio_data;
     int ret;
@@ -664,6 +1024,104 @@ int audio_set_impedance(audio_channel_t channel, uint32_t impedance_ohms) {
     ret = input_codec_apply_properties(config->codec);
     if (ret) return ret;
 
-    return audio_settings_channel_save(channel, "imp", &impedance_ohms,
-                                       sizeof(impedance_ohms));
+    return audio_settings_channel_save_one(channel, "imp", &impedance_ohms,
+                                           sizeof(impedance_ohms));
+}
+
+int audio_get_float_gain_offset(int32_t *gain) {
+    const struct audio_config *config = &audio_config;
+    struct audio_data *data = &audio_data;
+    union input_codec_property_value prop;
+    int ret;
+
+    K_MUTEX_AUTO_LOCK(config->mutex);
+    if (!data->init) return -EINVAL;
+
+    ret = input_codec_get_property(config->codec,
+                                   INPUT_CODEC_PROPERTY_ANALOG_GAIN,
+                                   AUDIO_CHANNEL_HIGH_GAIN, &prop);
+    if (ret) return ret;
+
+    *gain = prop.gain;
+    return 0;
+}
+
+int audio_set_float_gain_offset(int32_t gain_0_5_db) {
+    const struct audio_config *config = &audio_config;
+    struct audio_data *data = &audio_data;
+    int ret;
+
+    K_MUTEX_AUTO_LOCK(config->mutex);
+    if (!data->init) return -EINVAL;
+
+    ret = audio_settings_apply_gain_locked(gain_0_5_db);
+    if (ret) return ret;
+
+    ret = input_codec_apply_properties(config->codec);
+    if (ret) return ret;
+
+    return audio_settings_float_save_one("gain", &gain_0_5_db,
+                                         sizeof(gain_0_5_db));
+}
+
+int audio_get_float_calibration_gain(float *cal_gain) {
+    const struct audio_config *config = &audio_config;
+    struct audio_data *data = &audio_data;
+
+    if (!data->init) return -EINVAL;
+
+    K_MUTEX_AUTO_LOCK(config->float_mutex);
+    *cal_gain = data->float_params.cal_gain;
+    return 0;
+}
+
+int audio_get_float_impedance(uint32_t *impedance_ohms) {
+    const struct audio_config *config = &audio_config;
+    struct audio_data *data = &audio_data;
+    union input_codec_property_value prop;
+    int ret;
+
+    K_MUTEX_AUTO_LOCK(config->mutex);
+    if (!data->init) return -EINVAL;
+
+    ret =
+        input_codec_get_property(config->codec, INPUT_CODEC_PROPERTY_IMPEDANCE,
+                                 AUDIO_CHANNEL_HIGH_GAIN, &prop);
+    if (ret) return ret;
+
+    // Two channels are connected in parallel, so the combined input
+    // impedance is half the codec's configured value.
+    *impedance_ohms = prop.impedance / 2;
+    return 0;
+}
+
+int audio_set_float_impedance(uint32_t impedance_ohms) {
+    const struct audio_config *config = &audio_config;
+    struct audio_data *data = &audio_data;
+    int ret;
+
+    K_MUTEX_AUTO_LOCK(config->mutex);
+    if (!data->init) return -EINVAL;
+
+    ret = input_codec_set_property(
+        config->codec, INPUT_CODEC_PROPERTY_IMPEDANCE, AUDIO_CHANNEL_HIGH_GAIN,
+        (union input_codec_property_value){
+            // Two channels are connected in parallel, so the combined input
+            // impedance is half the codec's configured value.
+            .impedance = impedance_ohms * 2,
+        });
+    if (ret) return ret;
+
+    ret = input_codec_set_property(
+        config->codec, INPUT_CODEC_PROPERTY_IMPEDANCE, AUDIO_CHANNEL_LOW_GAIN,
+        (union input_codec_property_value){
+            .impedance = impedance_ohms * 2,
+        });
+    if (ret) return ret;
+
+    ret = input_codec_apply_properties(config->codec);
+    if (ret) return ret;
+
+    return audio_settings_float_save_one("imp", &impedance_ohms,
+                                         sizeof(impedance_ohms));
 }

@@ -5,11 +5,15 @@
 #include <zephyr/sys/byteorder.h>
 #include <zephyr/sys/util.h>
 
-#define WAV_HEADER_SIZE (44)
 #define WAV_CHUNK_SIZE_OFFSET (4)
-#define WAV_SUBCHUNK_2_SIZE_OFFSET (40)
+#define WAV_CHUNK_HEADER_SIZE (12)
+#define WAV_SUBCHUNK_FMT_SIZE (24)
+#define WAV_SUBCHUNK_FACT_SIZE (12)
+#define WAV_SUBCHUNK_FACT_NUMBER_OF_SAMPLES_OFFSET (8)
+#define WAV_SUBCHUNK_DATA_HEADER_SIZE (8)
+#define WAV_SUBCHUNK_DATA_SIZE_OFFSET (4)
 
-static int wav_write_all(struct fs_file_t* fp, const void* buf, size_t len) {
+static int wav_write_all(struct fs_file_t *fp, const void *buf, size_t len) {
     int ret = fs_write(fp, buf, len);
     if (ret < 0) {
         return ret;
@@ -27,29 +31,32 @@ static int wav_write_all(struct fs_file_t* fp, const void* buf, size_t len) {
     }
 }
 
-static int wav_write_u16(struct fs_file_t* fp, uint16_t val) {
+static int wav_write_u16(struct fs_file_t *fp, uint16_t val) {
     uint8_t buf[sizeof(val)];
     sys_put_le16(val, buf);
     return wav_write_all(fp, buf, sizeof(buf));
 }
 
-static int wav_write_u32(struct fs_file_t* fp, uint32_t val) {
+static int wav_write_u32(struct fs_file_t *fp, uint32_t val) {
     uint8_t buf[sizeof(val)];
     sys_put_le32(val, buf);
     return wav_write_all(fp, buf, sizeof(buf));
 }
 
-static int wav_write_header(struct wav* w, const struct wav_format* fmt) {
+static int wav_write_header(struct wav *w, const struct wav_format *fmt) {
     int ret;
 
     uint16_t bytes_per_sample = DIV_ROUND_UP(fmt->bits_per_sample, 8);
     uint16_t bytes_per_frame = fmt->channels * bytes_per_sample;
     uint32_t byte_rate = fmt->sample_rate * bytes_per_frame;
 
+    // Maximum number of full frames that can fit in the file.
+    uint32_t max_frames =
+        (fmt->max_file_size - w->header_size) / bytes_per_frame;
+
     w->bytes_per_frame = bytes_per_frame;
-    // Limit of data chunk size; make sure it doesn't split a frame
-    w->max_data_size =
-        ROUND_DOWN(fmt->max_file_size - WAV_HEADER_SIZE, bytes_per_frame);
+    // Limit of data chunk size
+    w->max_data_size = max_frames * bytes_per_frame;
     w->data_size = 0;
 
     // Chunk ID
@@ -61,20 +68,20 @@ static int wav_write_header(struct wav* w, const struct wav_format* fmt) {
     // becomes slower as the file gets longer. Setting the maximum length should
     // at least allow the file to be played even if it doesn't get closed
     // cleanly.
-    ret = wav_write_u32(&w->fp, w->max_data_size + WAV_HEADER_SIZE - 8);
+    ret = wav_write_u32(&w->fp, w->max_data_size + w->header_size - 8);
     if (ret < 0) return ret;
     // Format
     ret = wav_write_all(&w->fp, "WAVE", 4);
     if (ret < 0) return ret;
 
-    // Subchunk 1 ID
+    // Fmt Subchunk ID
     ret = wav_write_all(&w->fp, "fmt ", 4);
     if (ret < 0) return ret;
-    // Subchunk 1 Size
+    // Fmt Subchunk Size
     ret = wav_write_u32(&w->fp, 16);
     if (ret < 0) return ret;
     // Audio Format
-    ret = wav_write_u16(&w->fp, 1 /* PCM */);
+    ret = wav_write_u16(&w->fp, fmt->format);
     if (ret < 0) return ret;
     // Num Channels
     ret = wav_write_u16(&w->fp, fmt->channels);
@@ -92,24 +99,53 @@ static int wav_write_header(struct wav* w, const struct wav_format* fmt) {
     ret = wav_write_u16(&w->fp, fmt->bits_per_sample);
     if (ret < 0) return ret;
 
-    // Subchunk 2 ID
+    if (w->has_fact_subchunk) {
+        // Fact subchunk required for non-PCM formats
+        ret = wav_write_all(&w->fp, "fact", 4);
+        if (ret < 0) return ret;
+        // Fact Subchunk Size
+        ret = wav_write_u32(&w->fp, 4);
+        if (ret < 0) return ret;
+        // Number of samples (per channel).  Initially set the maximum allowed.
+        // See the comment about chunk size above.
+        ret = wav_write_u32(&w->fp, max_frames);
+        if (ret < 0) return ret;
+    }
+
+    // Data Subchunk ID
     ret = wav_write_all(&w->fp, "data", 4);
     if (ret < 0) return ret;
-    // Subchunk 2 Size, initially set the maximum allowed size. See the comment
-    // about chunk size above.
+    // Data Subchunk Size, initially set the maximum allowed size. See the
+    // comment about chunk size above.
     ret = wav_write_u32(&w->fp, w->max_data_size);
     if (ret < 0) return ret;
 
     return 0;
 }
 
-int wav_open(struct wav* w, const char* name, const struct wav_format* fmt) {
+int wav_open(struct wav *w, const char *name, const struct wav_format *fmt) {
+    switch (fmt->format) {
+        case WAV_FORMAT_PCM:
+        case WAV_FORMAT_IEEE_FLOAT:
+            break;
+        default:
+            return -EINVAL;
+    }
     if (fmt->channels == 0) return -EINVAL;
     if (fmt->sample_rate == 0) return -EINVAL;
     if (fmt->bits_per_sample == 0) return -EINVAL;
-    if (fmt->max_file_size < WAV_HEADER_SIZE) return -EINVAL;
 
-    *w = (struct wav){.data_size = 0};
+    bool has_fact_subchunk = WAV_FORMAT_PCM != fmt->format;
+    *w = (struct wav){
+        .has_fact_subchunk = has_fact_subchunk,
+        .header_size = WAV_CHUNK_HEADER_SIZE + WAV_SUBCHUNK_FMT_SIZE +
+                       (w->has_fact_subchunk ? WAV_SUBCHUNK_FACT_SIZE : 0) +
+                       WAV_SUBCHUNK_DATA_HEADER_SIZE,
+        .data_size = 0,
+    };
+
+    if (fmt->max_file_size < w->header_size) return -EINVAL;
+
     fs_file_t_init(&w->fp);
     int ret = fs_open(&w->fp, name, FS_O_WRITE | FS_O_CREATE | FS_O_TRUNC);
     if (ret < 0) return ret;
@@ -123,7 +159,7 @@ int wav_open(struct wav* w, const char* name, const struct wav_format* fmt) {
     return 0;
 }
 
-int wav_write(struct wav* w, const uint8_t buf[], uint32_t len) {
+int wav_write(struct wav *w, const uint8_t buf[], uint32_t len) {
     if (w->data_size + len > w->max_data_size) {
         len = w->max_data_size - w->data_size;
     }
@@ -146,19 +182,34 @@ int wav_write(struct wav* w, const uint8_t buf[], uint32_t len) {
     }
 }
 
-int wav_update_size(struct wav* w) {
+int wav_update_size(struct wav *w) {
     // If we ran out of space or the user provided a partial frame in a buffer,
     // we could have a data size that is not a multiple of the frame size. Round
     // it down when writing the header, but don't truncate the file in case the
     // user provides the rest of the frame later.
-    uint32_t data_size = ROUND_DOWN(w->data_size, w->bytes_per_frame);
+    uint32_t num_frames = w->data_size / w->bytes_per_frame;
+    uint32_t data_size = num_frames * w->bytes_per_frame;
 
     int ret = fs_seek(&w->fp, WAV_CHUNK_SIZE_OFFSET, FS_SEEK_SET);
     if (ret < 0) return ret;
-    ret = wav_write_u32(&w->fp, data_size + WAV_HEADER_SIZE - 8);
+    ret = wav_write_u32(&w->fp, data_size + w->header_size - 8);
     if (ret < 0) return ret;
 
-    ret = fs_seek(&w->fp, WAV_SUBCHUNK_2_SIZE_OFFSET, FS_SEEK_SET);
+    uint32_t subchunk_offset = WAV_CHUNK_HEADER_SIZE + WAV_SUBCHUNK_FMT_SIZE;
+    if (w->has_fact_subchunk) {
+        ret = fs_seek(
+            &w->fp,
+            subchunk_offset + WAV_SUBCHUNK_FACT_NUMBER_OF_SAMPLES_OFFSET,
+            FS_SEEK_SET);
+        if (ret < 0) return ret;
+        ret = wav_write_u32(&w->fp, num_frames);
+        if (ret < 0) return ret;
+
+        subchunk_offset += WAV_SUBCHUNK_FACT_SIZE;
+    }
+
+    ret = fs_seek(&w->fp, subchunk_offset + WAV_SUBCHUNK_DATA_SIZE_OFFSET,
+                  FS_SEEK_SET);
     if (ret < 0) return ret;
     ret = wav_write_u32(&w->fp, data_size);
     if (ret < 0) return ret;
@@ -169,11 +220,11 @@ int wav_update_size(struct wav* w) {
     return 0;
 }
 
-int wav_close(struct wav* w) {
+int wav_close(struct wav *w) {
     int ret = wav_update_size(w);
     int ret_close = fs_close(&w->fp);
     if (ret == 0) ret = ret_close;
     return ret;
 }
 
-int wav_close_no_update(struct wav* w) { return fs_close(&w->fp); }
+int wav_close_no_update(struct wav *w) { return fs_close(&w->fp); }

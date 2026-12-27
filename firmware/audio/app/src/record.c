@@ -411,9 +411,10 @@ int record_buffer(const struct audio_block *block) {
         // TODO: don't hardcode format
         ret = wav_open(&data->file, file_name,
                        &(struct wav_format){
-                           .channels = 2,
+                           .format = WAV_FORMAT_IEEE_FLOAT,
+                           .channels = 1,
                            .sample_rate = 48000,
-                           .bits_per_sample = 16,
+                           .bits_per_sample = 32,
                            .max_file_size = RECORD_FILE_MAX_SIZE,
                        });
         if (ret) {

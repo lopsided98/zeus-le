@@ -65,15 +65,7 @@ SHELL_SUBCMD_ADD((zeus), prefix, NULL, "Set file name prefix", cmd_prefix, 2,
 static int cmd_analog_gain(const struct shell *sh, size_t argc, char **argv) {
     int ret;
 
-    const char *channel_str = argv[1];
-    audio_channel_t channel;
-    ret = audio_channel_from_string(channel_str, &channel);
-    if (ret) {
-        shell_error(sh, "invalid channel: %s", channel_str);
-        return ret;
-    }
-
-    const char *gain_str = argv[2];
+    const char *gain_str = argv[1];
     float gain;
     ret = parse_float(gain_str, &gain);
     if (ret) {
@@ -81,7 +73,7 @@ static int cmd_analog_gain(const struct shell *sh, size_t argc, char **argv) {
         return ret;
     }
 
-    ret = audio_set_analog_gain(channel, (int32_t)roundf(gain * 2));
+    ret = audio_set_float_gain_offset((int32_t)roundf(gain * 2));
     if (ret) {
         shell_error(sh, "failed to set gain (err %d)", ret);
         return ret;
@@ -90,52 +82,13 @@ static int cmd_analog_gain(const struct shell *sh, size_t argc, char **argv) {
     return 0;
 }
 
-SHELL_SUBCMD_ADD((zeus), analog_gain, NULL, "Adjust channel analog gain",
-                 cmd_analog_gain, 3, 0);
-
-static int cmd_digital_gain(const struct shell *sh, size_t argc, char **argv) {
-    int ret;
-
-    const char *channel_str = argv[1];
-    audio_channel_t channel;
-    ret = audio_channel_from_string(channel_str, &channel);
-    if (ret) {
-        shell_error(sh, "invalid channel: %s", channel_str);
-        return ret;
-    }
-
-    const char *gain_str = argv[2];
-    float gain;
-    ret = parse_float(gain_str, &gain);
-    if (ret) {
-        shell_error(sh, "invalid gain: %s", gain_str);
-        return ret;
-    }
-
-    ret = audio_set_digital_gain(channel, (int32_t)roundf(gain * 2));
-    if (ret) {
-        shell_error(sh, "failed to set gain (err %d)", ret);
-        return ret;
-    }
-
-    return 0;
-}
-
-SHELL_SUBCMD_ADD((zeus), digital_gain, NULL, "Adjust channel digital gain",
-                 cmd_digital_gain, 3, 0);
+SHELL_SUBCMD_ADD((zeus), analog_gain, NULL, "Adjust analog gain offset",
+                 cmd_analog_gain, 2, 0);
 
 static int cmd_impedance(const struct shell *sh, size_t argc, char **argv) {
     int ret;
 
-    const char *channel_str = argv[1];
-    audio_channel_t channel;
-    ret = audio_channel_from_string(channel_str, &channel);
-    if (ret) {
-        shell_error(sh, "invalid channel: %s", channel_str);
-        return ret;
-    }
-
-    const char *impedance_str = argv[2];
+    const char *impedance_str = argv[1];
     uint32_t impedance_ohms;
     ret = parse_uint32(impedance_str, &impedance_ohms);
     if (ret) {
@@ -145,18 +98,18 @@ static int cmd_impedance(const struct shell *sh, size_t argc, char **argv) {
 
     // Duplicated logic, but worth it to get better errors
     switch (impedance_ohms) {
-        case 2500:
+        case 1250:
+        case 5000:
         case 10000:
-        case 20000:
             break;
         default:
             shell_error(
                 sh,
-                "unsupported impedance; supported values: 2500, 10000, 20000");
+                "unsupported impedance; supported values: 1250, 5000, 10000");
             return -EINVAL;
     }
 
-    ret = audio_set_impedance(channel, impedance_ohms);
+    ret = audio_set_float_impedance(impedance_ohms);
     if (ret) {
         shell_error(sh, "failed to set impedance (err %d)", ret);
         return ret;
@@ -166,25 +119,35 @@ static int cmd_impedance(const struct shell *sh, size_t argc, char **argv) {
 }
 
 SHELL_SUBCMD_ADD((zeus), impedance, NULL, "Adjust channel input impedance",
-                 cmd_impedance, 3, 0);
+                 cmd_impedance, 2, 0);
 
-static int channel_status(const struct shell *sh, audio_channel_t channel) {
-    int32_t gain;
-    uint32_t impedance;
-    int ret;
-
-    ret = audio_get_analog_gain(channel, &gain);
-    if (ret) return ret;
-    shell_print(sh, "   Analog gain: %5.1f dB", gain / 2.);
-    ret = audio_get_digital_gain(channel, &gain);
-    if (ret) return ret;
-    shell_print(sh, "  Digital gain: %5.1f dB", gain / 2.);
-    ret = audio_get_impedance(channel, &impedance);
-    if (ret) return ret;
-    shell_print(sh, "     Impedance: %5.2g kΩ", impedance / 1000.);
+static int cmd_calibrate(const struct shell *sh, size_t argc, char **argv) {
+    int ret = audio_float_calibration_start();
+    if (ret) {
+        shell_error(sh, "failed to start calibration (err %d)", ret);
+        return ret;
+    }
 
     return 0;
 }
+
+SHELL_SUBCMD_ADD((zeus), calibrate, NULL,
+                 "Start floating point gain calibration", cmd_calibrate, 1, 0);
+
+static int cmd_save_calibration(const struct shell *sh, size_t argc,
+                                char **argv) {
+    int ret = audio_float_calibration_save();
+    if (ret) {
+        shell_error(sh, "failed to save calibration (err %d)", ret);
+        return ret;
+    }
+
+    return 0;
+}
+
+SHELL_SUBCMD_ADD((zeus), save_calibration, NULL,
+                 "Stop calibration and save current value",
+                 cmd_save_calibration, 1, 0);
 
 static int cmd_status(const struct shell *sh, size_t argc, char **argv) {
     int ret;
@@ -196,13 +159,22 @@ static int cmd_status(const struct shell *sh, size_t argc, char **argv) {
     }
     shell_print(sh, "File Prefix: %s", prefix);
 
-    shell_print(sh, "Left");
-    ret = channel_status(sh, AUDIO_CHANNEL_FRONT_LEFT);
+    int32_t gain;
+    ret = audio_get_float_gain_offset(&gain);
     if (ret) return ret;
+    shell_print(sh, "Gain offset:      %6.1f dB", (double)(gain / 2.0f));
 
-    shell_print(sh, "Right");
-    ret = channel_status(sh, AUDIO_CHANNEL_FRONT_RIGHT);
+    float cal_gain;
+    ret = audio_get_float_calibration_gain(&cal_gain);
     if (ret) return ret;
+    shell_print(sh, "Gain calibration: %6.4f (%.3f dB)", (double)cal_gain,
+                (double)(20.0f * log10f(cal_gain)));
+
+    uint32_t impedance;
+    ret = audio_get_float_impedance(&impedance);
+    if (ret) return ret;
+    shell_print(sh, "Impedance:        %6.3g kΩ",
+                (double)(impedance / 1000.0f));
 
     return 0;
 }

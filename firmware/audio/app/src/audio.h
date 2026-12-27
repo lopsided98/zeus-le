@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
-#include <errno.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <zephyr/audio/codec.h>
@@ -24,34 +23,33 @@ int audio_init(void);
 /// synchronization. Return -EALREADY if ADC is already running.
 int audio_start(void);
 
-/// Shutdown the ADC to save power. The I2S peripheral is remaings running to
+/// Shutdown the ADC to save power. The I2S peripheral is remains running to
 /// allow synchronization. Return -EALREADY if ADC is already powered off.
 int audio_stop(void);
 
-/// Convert the name of a channel into its channel enum value. Return 0 if
-/// successful, or -1 if the name does not match any supported channel.
-int audio_channel_from_string(const char *str, audio_channel_t *channel);
+/// Start floating point channel gain calibration. Automatically starts the ADC.
+/// The input should be a sine wave in the calibration amplitude region.
+int audio_float_calibration_start(void);
 
-/// Get the ADC analog gain for the specified channel, in units of 0.5dB.
-int audio_get_analog_gain(audio_channel_t channel, int32_t *gain);
+/// Stop floating point channel gain calibration and save the current
+/// calibration value. Automatically shuts down the ADC if not in use.
+int audio_float_calibration_save(void);
 
-/// Set and save the ADC analog gain for the specified channel, in units of
+/// Get the analog gain offset for the high gain channel, in units of 0.5dB.
+int audio_get_float_gain_offset(int32_t *gain);
+
+/// Set and save the analog gain offset for the high gain channel, in units of
 /// 0.5dB. The configured gain persists across reboots.
-int audio_set_analog_gain(audio_channel_t channel, int32_t gain);
+int audio_set_float_gain_offset(int32_t gain);
 
-/// Get the ADC digital gain for the specified channel, in units of 0.5dB.
-int audio_get_digital_gain(audio_channel_t channel, int32_t *gain);
+int audio_get_float_calibration_gain(float *cal_gain);
 
-/// Set and save the ADC digital gain for the specified channel, in units of
-/// 0.5dB. The configured gain persists across reboots.
-int audio_set_digital_gain(audio_channel_t channel, int32_t gain);
+/// Get the input impedance, in units of ohms.
+int audio_get_float_impedance(uint32_t *impedance_ohms);
 
-/// Get the input impedance for the specified channel, in units of ohms.
-int audio_get_impedance(audio_channel_t channel, uint32_t *impedance_ohms);
-
-/// Set and save the input impedance for the specified channel, in units of
-/// ohms. The configured impedance persists across reboots.
-int audio_set_impedance(audio_channel_t channel, uint32_t impedance_ohms);
+/// Set and save the input impedance, in units of ohms. The configured impedance
+/// persists across reboots.
+int audio_set_float_impedance(uint32_t impedance_ohms);
 
 #ifdef __cplusplus
 }
